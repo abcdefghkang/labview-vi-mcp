@@ -1,0 +1,30 @@
+<VI _name="Power_ModbusRead.vi" description="RU series DC power supply: Modbus-RTU over TCP, read voltage/current, default config." utf8="true">
+  <Control _name="IP地址" conIdx="0" connection="recommended" type="string" value="192.168.0.10" uid="10" uid_parent="root" outputs="value:10.v"/>
+  <Control _name="端口" conIdx="1" connection="recommended" type="int32" value="5000" uid="11" uid_parent="root" outputs="value:11.v"/>
+  <Indicator _name="电压" conIdx="2" connection="recommended" inputs="value:98.v" type="single" value="0" uid="900" uid_parent="root"/>
+  <Indicator _name="电流" conIdx="3" connection="recommended" inputs="value:99.a" type="single" value="0" uid="901" uid_parent="root"/>
+  <Indicator _name="错误输出" conIdx="4" connection="recommended" inputs="value:73.e" type="cluster{bool.status,int32.code,string.source}" value="[false,0,]" uid="902" uid_parent="root"/>
+  <Constant _name="请求帧" type="array{uint8}" value="[1,4,0,100,0,2,48,20]" uid="20" uid_parent="root" outputs="value:20.frame"/>
+  <Node _name="Byte Array To String" inputs="unsigned byte array:20.frame" outputs="string:21.tx" uid="21" uid_parent="root"/>
+  <Constant _name="RespLen" type="int32" value="9" uid="23" uid_parent="root" outputs="value:23.v"/>
+  <Constant _name="Tmo" type="int32" value="2000" uid="24" uid_parent="root" outputs="value:24.v"/>
+  <Node _name="TCP Open Connection" inputs="address:10.v,remote port or service name:11.v,timeout ms (60000):24.v,error in (no error):" outputs="connection ID:70.conn,error out:70.e" uid="70" uid_parent="root"/>
+  <Node _name="TCP Write" inputs="connection ID:70.conn,data in:21.tx,timeout ms (25000):24.v,error in (no error):70.e" outputs="connection ID out:71.conn,bytes written:71.n,error out:71.e" uid="71" uid_parent="root"/>
+  <Node _name="TCP Read" inputs="connection ID:71.conn,bytes to read:23.v,timeout ms (25000):24.v,error in (no error):71.e,mode (standard):" outputs="connection ID out:72.conn,data out:72.rx,error out:72.e" uid="72" uid_parent="root"/>
+  <Node _name="TCP Close Connection" inputs="connection ID:72.conn,abort (F):,error in (no error):72.e" outputs="connection ID out:73.conn,error out:73.e" uid="73" uid_parent="root"/>
+  <Node _name="String To Byte Array" inputs="string:72.rx" outputs="unsigned byte array:80.b" uid="80" uid_parent="root"/>
+  <Constant _name="Idx3" type="int32" value="3" uid="81" uid_parent="root" outputs="value:81.v"/>
+  <Constant _name="Idx4" type="int32" value="4" uid="82" uid_parent="root" outputs="value:82.v"/>
+  <Constant _name="Idx5" type="int32" value="5" uid="83" uid_parent="root" outputs="value:83.v"/>
+  <Constant _name="Idx6" type="int32" value="6" uid="84" uid_parent="root" outputs="value:84.v"/>
+  <Node _name="Index Array" inputs="array:80.b,index:81.v" outputs="element:85.vhi" uid="85" uid_parent="root"/>
+  <Node _name="Index Array" inputs="array:80.b,index:82.v" outputs="element:86.vlo" uid="86" uid_parent="root"/>
+  <Node _name="Index Array" inputs="array:80.b,index:83.v" outputs="element:87.ahi" uid="87" uid_parent="root"/>
+  <Node _name="Index Array" inputs="array:80.b,index:84.v" outputs="element:88.alo" uid="88" uid_parent="root"/>
+  <Node _name="Join Numbers" inputs="hi:85.vhi,lo:86.vlo" outputs="(hi.lo):94.vraw" uid="94" uid_parent="root"/>
+  <Node _name="Join Numbers" inputs="hi:87.ahi,lo:88.alo" outputs="(hi.lo):95.araw" uid="95" uid_parent="root"/>
+  <Constant _name="VDiv" type="double" value="10" uid="96" uid_parent="root" outputs="value:96.v"/>
+  <Constant _name="ADiv" type="double" value="100" uid="97" uid_parent="root" outputs="value:97.v"/>
+  <Node _name="Divide" inputs="x:94.vraw,y:96.v" outputs="x/y:98.v" uid="98" uid_parent="root"/>
+  <Node _name="Divide" inputs="x:95.araw,y:97.v" outputs="x/y:99.a" uid="99" uid_parent="root"/>
+</VI>
