@@ -2,7 +2,7 @@
 
 > 本文件是**滚动看板**，只回答三个问题：方向在哪、走到哪了、现在能/不能做什么。
 > 每轮研究结束更新本文件与 `06-best-practices.md`，详细论证仍在 `20~24-*.md` 等单轮文档里。
-> 最近更新：Round 23（2026-10-30）。
+> 最近更新：Round 33（2026-12-07，429 CSV 配置化 / 隧道共用 / VI 调用 VI，见 [33-csv-config-429-and-tunnel-sharing.md](33-csv-config-429-and-tunnel-sharing.md)）。
 
 ---
 
