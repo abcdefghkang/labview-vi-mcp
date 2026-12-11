@@ -2,7 +2,7 @@
 
 > 本文件是**滚动看板**，只回答三个问题：方向在哪、走到哪了、现在能/不能做什么。
 > 每轮研究结束更新本文件与 `06-best-practices.md`，详细论证仍在 `20~24-*.md` 等单轮文档里。
-> 最近更新：Round 33（2026-12-07，429 CSV 配置化 / 隧道共用 / VI 调用 VI，见 [33-csv-config-429-and-tunnel-sharing.md](33-csv-config-429-and-tunnel-sharing.md)）。
+> 最近更新：Round 39（2026-12-10，429 段定义迁移 Access + LV18 直读解析 VI，见 [39-access-segment-db-and-lv18-direct-parser.md](39-access-segment-db-and-lv18-direct-parser.md)）。上一轮 Round 33（429 CSV 配置化 / 隧道共用 / VI 调用 VI，见 [33-csv-config-429-and-tunnel-sharing.md](33-csv-config-429-and-tunnel-sharing.md)）。
 
 ---
 
@@ -276,3 +276,16 @@ python scripts/mcp_call.py --server "C:\path\LabVIEWMCP.exe" list --out tools.js
    才是给下一轮的 AI 看的——它不会记得上一轮为什么不能用 `Split Array`。
 4. **A/B 只改一个变量。** conIdx 四分支、panePattern 二分支、单态机 vs 状态机，都是这么定的。
 5. **负对照是测试的一半。** 语料里 3 个失败全是故意的；自己写的测试第一个要写的是"应该失败的那个"。
+
+---
+
+## 10. Round 39 增补（2026-12-10）：跨版本生成 + Access 段定义库
+
+新增 [39-access-segment-db-and-lv18-direct-parser.md](39-access-segment-db-and-lv18-direct-parser.md)：把 ARINC429 段定义从 CSV 迁到 Access，做出单 VI「输入 32 位 Word → 从 Access 读规则 → 输出实际值」。
+
+三条可迁移的新规则：
+1. **composer 可生成老版本 VI**：`--lv-version 18 --labview-root <2018 安装>`，产物实测 2018 可打开可运行；调用老版本 `vi.lib` 库必须指定 root。
+2. **`Variant To Data` 必须接 `error in`**，否则输出类型不定型，下游 Bundle 报 `bad type=0x40` —— 一个看似可选的端子决定编译成败。
+3. **VI 常量在 zlib 压缩块里**：XML patch 运行时无效，二进制等长 patch 才生效；且只动 LVSR 常量块，碰 VICD 后面板就没了。
+
+这一轮用户连续 5 次推动（"还是 CSV"→"我要解析 VI"→"别管报错写出来"），每次都是把"我以为做成了"和"真做成了"之间的距离再压缩一点——正是上面方法论第 2 条的又一次现场演示。
