@@ -1,0 +1,9 @@
+<VI _name="Demo_y_eq_kx_plus_b.vi" description="Use this template to build a VI to use as a subVI.">
+  <Control _name="X" type="double" uid="30" uid_parent="root" value="5" outputs="value:30.value" />
+  <Control _name="K" type="double" uid="31" uid_parent="root" value="2" outputs="value:31.value" />
+  <Control _name="B" type="double" uid="32" uid_parent="root" value="3" outputs="value:32.value" />
+  <Indicator _name="Y" type="double" uid="33" uid_parent="root" value="0" inputs="value:35.x+y" />
+  <Node _name="Multiply" uid="34" uid_parent="root" outputs="x*y:34.x*y" inputs="y:31.value,x:30.value" />
+  <Node _name="Add" uid="35" uid_parent="root" outputs="x+y:35.x+y" inputs="y:32.value,x:34.x*y" />
+</VI>
+<?lvmcp pane="4815"?>

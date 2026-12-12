@@ -2,7 +2,7 @@
 
 > 本文件是**滚动看板**，只回答三个问题：方向在哪、走到哪了、现在能/不能做什么。
 > 每轮研究结束更新本文件与 `06-best-practices.md`，详细论证仍在 `20~24-*.md` 等单轮文档里。
-> 最近更新：Round 41（2026-12-12，真实工程面板全量还原：FPHb 控件清单 + 坐标变换 + Facade 截图 + C# 对照，见 [41-aps-panel-fidelity-and-csharp-parity.md](41-aps-panel-fidelity-and-csharp-parity.md)）。上一轮 Round 40（全局配置初始化 + 登录独立化 + 转向 C# 对照，见 [40-global-config-init-and-login-refactor.md](40-global-config-init-and-login-refactor.md)）。
+> 最近更新：Round 42（2026-12-13，读写不再依赖 GUI：AIXML 写 / VI→AIXML 读回 / 2018 就地改并跑值 / `.lvproj` 文本增删；同时给出 2026 会话三处补丁与 `FP.*` 命名空间差异，见 [42-aixml-write-and-scripting-edit-loop.md](42-aixml-write-and-scripting-edit-loop.md)）。上一轮 Round 41（2026-12-12，真实工程面板全量还原：FPHb 控件清单 + 坐标变换 + Facade 截图 + C# 对照，见 [41-aps-panel-fidelity-and-csharp-parity.md](41-aps-panel-fidelity-and-csharp-parity.md)）。
 
 ---
 

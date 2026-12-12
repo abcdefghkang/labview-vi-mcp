@@ -118,6 +118,8 @@ Ongoing measured research on **AI generating LabVIEW code from scratch** (Zuehlk
 | `examples/snippet-pro/` | `vi_snippet.py` (inspect/pack/unpack/make) + `vi_snippet_pro.py` (deps/packdeps/restore/inspect) + README — tools for the Round-35 PNG code package. Diagnostic: `?` on drop → `deps` → `packdeps` → `restore` |
 
 | `research/40-global-config-init-and-login-refactor.md` | Round-40: **architecture refactor on a real 699-VI industrial project** — init-reads-everything into global config + independent login + value-change detection replacing queues. Three structural dead ends measured: (1) LV2 globals are per-directory instances, (2) subVIs bind by bare name in the same directory so "two-file delivery" is impossible, (3) vi.lib `tp=0` links won't open in LV2018, so DB-dependent VIs cannot be inlined. Ends with a C# rewrite of the same architecture (32-bit csc + ACE OLEDB) that runs clean: 11 DB tables + 4 CSV at startup, login 5/5, GUI 5/5. Four new rules R40-1..4 (Chinese) |
+| `research/41-aps-panel-fidelity-and-csharp-parity.md` | Round-41: pixel-level panel restitution of the real project — FPHb control census, coordinate transform, Facade screenshots, C# parity table (Chinese) |
+| `research/42-aixml-write-and-scripting-edit-loop.md` | Round-42: **read/write without the GUI** — AIXML writes (0.2 s/VI), VI→AIXML read-back (8 lines), in-place edit + run on 2018, and `.lvproj` as plain XML so project add/remove is a text edit (451→452→451 self-test). Also: three patches to make `lvscript` talk to LV2026, and the 2026 property namespace shift (`FP.*`/`BD.*`) that still blocks in-place editing there (Chinese) |
 
 ## Notes
 
