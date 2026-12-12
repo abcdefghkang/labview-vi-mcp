@@ -304,3 +304,16 @@ python scripts/mcp_call.py --server "C:\path\LabVIEWMCP.exe" list --out tools.js
 对照结论：同样架构用 C# 重写（32 位 csc + ACE.OLEDB.12.0）无上述任一约束，初始化 11 表 + 4 CSV 全绿、登录 5/5、GUI 5/5。**R40-1..4 四条新铁律已写入单轮文档第 7 节**。
 
 产物：`research/artifacts/round40/`（报告 3 份 + 两个入口 VI + 中间 VI 13 个 + C# 源码）。
+
+---
+
+## 12. Round 47（2026-12-13）：真实工程精简落地——69 个 VI 退场
+
+新增 [47-dead-code-refactor.md](47-dead-code-refactor.md)：对 728 个 VI 的工业测控工程做「保留功能、精简代码」的第一阶段，结果是 659 个 VI、上位机 674 个 VI 加载体检 0 断开。
+
+三条可迁移的新规则：
+1. **调用图只能提嫌疑人**。本工程 1454 条调用点里 930 条没有路径、104 个名字在工程里不存在（都在 `.llb` / `.lvlib` / `vi.lib` 里），任何基于入度/可达性的死代码清单都会把 55%~60% 的 VI 误判成死的。而且它真的按名动态加载 VI（`Build Path(常量"功能选择.vi") → Open VI Reference → Run VI`）。
+2. **定罪靠字节**：LabVIEW 一定把目标 VI 的名字写进某个文件（链接路径 / 字符串常量 / `.lvproj` / `.lvlib` / `.llb` 名字表）。四种编码 × 全部文件类型 × **文件内容小写化**后零命中，才算没人指向它。阈值不能高于 3 字节（`429GV.vi` 就是被 6 字节阈值放走的，删完三个 429 VI 立刻断开）。
+3. **删后体检必须有删前基线**。RT 侧本机没有 DAQmx，天然 18 个断开；不做基线就会把「本来就断」记成「被我删坏」。基线不可得的目标侧，整侧退出。
+
+产物：`scripts/` 六个脚本（出候选 / 零引用扫描 / 引用体检后归档 / 还原 / 加载体检），`data/refactor_candidates.csv`、`data/unreferenced.csv`；归档在工程树外的 `_精简归档_20261213\`，每批带 `manifest.csv`（sha256）可一键回滚。
