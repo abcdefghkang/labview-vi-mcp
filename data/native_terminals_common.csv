@@ -1,0 +1,44 @@
+﻿name,owner,terminals
+Add,diagram,x+y|y|x
+Subtract,diagram,x-y|y|x
+Multiply,diagram,x*y|y|x
+Divide,diagram,x/y|y|x
+Quotient & Remainder,diagram,floor(x/y)|x-y*floor(x/y)|y|x
+Absolute Value,diagram,abs(x)|x
+Increment,diagram,x+1|x
+Decrement,diagram,x-1|x
+Square Root,diagram,sqrt(x)|x
+Select,diagram,s? t:f|f|s|t
+Greater?,diagram,x > y?|y|x
+Equal?,diagram,x = y?|y|x
+Split 1D Array,diagram,second subarray|first subarray|index|array
+Build Array,diagram,appended array|element
+Array Subset,diagram,array|subarray|index|length
+Delete From Array,diagram,deleted portion|array|length|array w/ subset deleted|index
+Index Array,diagram,array|element|index
+Array Size,diagram,size(s)|array
+Initialize Array,diagram,element|initialized array|dimension size
+Bundle By Name,diagram,output cluster|input cluster|element
+Unbundle By Name,diagram,input cluster|element
+Bundle,diagram,output cluster|cluster|
+Unbundle,diagram,cluster|
+For Loop,diagram,
+While Loop #1,diagram,
+Case Structure,diagram,
+Formula Node,diagram,
+Event Structure,diagram,Event Registration Refnum|
+String Length,diagram,length|string
+Concatenate Strings,diagram,concatenated string|string
+Number To Decimal String,diagram,decimal integer string|width (-)|number
+To More Specific Class,diagram,specific class reference|error out|target class|reference|error in
+Property Node,diagram,reference|reference out|error in (no error)|error out|属性
+Invoke Node,diagram,reference|reference out|error in (no error)|error out|方法
+Local Variable,diagram,
+Not,diagram,.not. x?|x
+And,diagram,x .and. y?|y|x
+Numeric Control (modern),panel,ERR: Node.Terminals[]: LabVIEW error 1058 (0x00000422); source: 18-32-b59e004d715f-v1
+Numeric Indicator (modern),panel,ERR: Node.Terminals[]: LabVIEW error 1058 (0x00000422); source: 18-32-b59e004d715f-v1
+Boolean Control (modern),panel,ERR: Unknown native VI object style: 'Boolean Control (modern)'; candidates: 'Tab Con
+Boolean Indicator (modern),panel,ERR: Unknown native VI object style: 'Boolean Indicator (modern)'; candidates: 'File 
+String Control (modern),panel,ERR: Node.Terminals[]: LabVIEW error 1058 (0x00000422); source: 18-32-b59e004d715f-v1
+String Indicator (modern),panel,ERR: Node.Terminals[]: LabVIEW error 1058 (0x00000422); source: 18-32-b59e004d715f-v1

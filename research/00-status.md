@@ -2,7 +2,7 @@
 
 > 本文件是**滚动看板**，只回答三个问题：方向在哪、走到哪了、现在能/不能做什么。
 > 每轮研究结束更新本文件与 `06-best-practices.md`，详细论证仍在 `20~24-*.md` 等单轮文档里。
-> 最近更新：Round 42（2026-12-13，读写不再依赖 GUI：AIXML 写 / VI→AIXML 读回 / 2018 就地改并跑值 / `.lvproj` 文本增删；同时给出 2026 会话三处补丁与 `FP.*` 命名空间差异，见 [42-aixml-write-and-scripting-edit-loop.md](42-aixml-write-and-scripting-edit-loop.md)）。上一轮 Round 41（2026-12-12，真实工程面板全量还原：FPHb 控件清单 + 坐标变换 + Facade 截图 + C# 对照，见 [41-aps-panel-fidelity-and-csharp-parity.md](41-aps-panel-fidelity-and-csharp-parity.md)）。
+> 最近更新：Round 43（2026-12-13，原生对象与端子索引：2018/2026 各 1117 项**逐项零差异**；端子名本地化（中文版 `属性`/`方法`）与结构不走端子两个坑，见 [43-native-object-and-terminal-index.md](43-native-object-and-terminal-index.md)）。上一轮 Round 42（2026-12-13，读写不再依赖 GUI：AIXML 写 / VI→AIXML 读回 / 纯 AIXML 四面往返实跑 PASS / `.lvproj` 文本增删，见 [42-aixml-write-and-scripting-edit-loop.md](42-aixml-write-and-scripting-edit-loop.md)）。
 
 ---
 

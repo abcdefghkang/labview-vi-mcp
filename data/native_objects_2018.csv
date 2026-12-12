@@ -1,0 +1,1118 @@
+﻿primResID,name,category
+1044,Complex To Re/Im,other
+1045,Complex To Polar,other
+1046,Re/Im To Complex,other
+1047,Polar To Complex,other
+1048,Complex Conjugate,other
+1049,Sign,other
+1050,Add,numeric
+1051,Subtract,numeric
+1052,Multiply,numeric
+1053,Divide,numeric
+1054,Absolute Value,numeric
+1055,Round To Nearest,numeric
+1056,Quotient & Remainder,numeric
+1057,Increment,numeric
+1058,Decrement,numeric
+1059,Reciprocal,other
+1060,Square Root,numeric
+1061,And,other
+1062,Or,other
+1063,Exclusive Or,other
+1064,Not,other
+1069,Negate,other
+1070,Random Number (0-1),other
+1071,Not And,other
+1072,Not Or,other
+1073,Not Exclusive Or,other
+1074,Scale By Power Of 2,other
+1075,Round Toward -Infinity,file-io
+1076,Round Toward +Infinity,file-io
+1077,Path To String,panel
+1078,String To Path,panel
+1079,Cast Unit Bases,other
+1080,Implies,other
+1081,Logical Shift,numeric
+1082,Rotate,other
+1083,First Call?,other
+1084,DataSocket Open,file-io
+1085,DataSocket Close,file-io
+1086,DataSocket Read,file-io
+1087,DataSocket Write,file-io
+1088,Resource Index,array-cluster
+1102,Equal?,numeric
+1103,Greater Or Equal?,numeric
+1104,Less Or Equal?,numeric
+1105,Not Equal?,numeric
+1108,Max & Min,numeric
+1110,Greater?,numeric
+1111,Less?,numeric
+1112,Empty String/Path?,panel
+1113,Equal To 0?,numeric
+1114,Greater Or Equal To 0?,numeric
+1115,Less Or Equal To 0?,numeric
+1116,Not Equal To 0?,numeric
+1117,Greater Than 0?,numeric
+1118,Less Than 0?,numeric
+1119,Decimal Digit?,other
+1120,Sort 1D Array,array-cluster
+1123,Hex Digit?,other
+1124,Printable?,panel
+1125,White Space?,other
+1126,Lexical Class,other
+1127,In Range and Coerce,other
+1128,Not A Number/Path/Refnum?,function/refnum
+1129,Octal Digit?,other
+1140,To Byte Integer,other
+1141,To Word Integer,other
+1142,To Long Integer,other
+1143,To Unsigned Byte Integer,other
+1144,To Unsigned Word Integer,other
+1145,To Unsigned Long Integer,other
+1146,To Single Precision Float,numeric
+1147,To Double Precision Float,other
+1149,To Extended Precision Float,other
+1150,Mantissa & Exponent,numeric
+1151,To Single Precision Complex,numeric
+1152,To Double Precision Complex,other
+1154,To Extended Precision Complex,other
+1155,To Quad Integer,other
+1156,To Unsigned Quad Integer,other
+1162,Swap Bytes,other
+1163,Swap Words,other
+1164,Flatten To String,panel
+1165,Unflatten From String,panel
+1166,Type Cast,other
+1167,"Boolean To (0,1)",other
+1168,Array To Cluster,array-cluster
+1169,Cluster To Array,array-cluster
+1170,Split Number,array-cluster
+1171,Join Numbers,other
+1180,Number To Decimal String,panel
+1181,Number To Hexadecimal String,panel
+1182,Number To Octal String,panel
+1183,Number To Engineering String,panel
+1184,Decimal String To Number,panel
+1185,Hexadecimal String To Number,panel
+1186,Octal String To Number,panel
+1187,Fract/Exp String To Number,panel
+1188,To Upper Case,structure
+1189,To Lower Case,structure
+1200,Sine,numeric
+1201,Cosine,numeric
+1202,Tangent,numeric
+1203,Secant,io-device
+1204,Cosecant,io-device
+1205,Cotangent,numeric
+1206,Inverse Sine,numeric
+1207,Inverse Cosine,numeric
+1208,Inverse Tangent,numeric
+1209,Natural Logarithm,numeric
+1210,Logarithm Base 10,numeric
+1211,Exponential,numeric
+1212,Power Of 10,other
+1213,Power Of X,other
+1214,Hyperbolic Sine,numeric
+1215,Hyperbolic Cosine,numeric
+1216,Hyperbolic Tangent,numeric
+1217,Inverse Hyperbolic Sine,numeric
+1218,Inverse Hyperbolic Cosine,numeric
+1219,Inverse Hyperbolic Tangent,numeric
+1220,Sine & Cosine,numeric
+1221,Natural Logarithm (Arg +1),numeric
+1222,Exponential (Arg) -1,numeric
+1223,Power Of 2,other
+1224,Logarithm Base X,numeric
+1225,Logarithm Base 2,numeric
+1227,Sinc,numeric
+1228,Inverse Tangent (2 Input),numeric
+1300,Tick Count (ms),other
+1302,Wait (ms),other
+1303,Get Date/Time In Seconds,other
+1308,Date/Time To Seconds,other
+1309,Seconds To Date/Time,other
+1327,Wait Until Next ms Multiple,other
+1328,Wait For Front Panel Activity,other
+1329,Generate Front Panel Activity,other
+1340,One Button Dialog,panel
+1341,Two Button Dialog,panel
+1350,Stop,other
+1352,Quit LabVIEW,other
+1353,Control Help Window,panel
+1354,Get Help Window Status,other
+1355,Control Online Help,panel
+1402,New Directory,other
+1403,Open File,file-io
+1404,New File,file-io
+1405,Close File (deprecated),file-io
+1406,Flush File (deprecated),file-io
+1407,Read File,file-io
+1408,Write File,file-io
+1409,Seek,other
+1410,EOF,other
+1411,Lock Range,other
+1412,Access Rights,other
+1413,File/Directory Info (deprecated),file-io
+1414,Volume Info,other
+1415,Move (deprecated),other
+1416,Copy (deprecated),other
+1417,Delete (deprecated),array-cluster
+1418,List Directory,other
+1419,Build Path,panel
+1420,Strip Path,panel
+1421,Path Type,panel
+1422,Array of Strings to Path,panel
+1423,Path to Array of Strings,panel
+1424,Refnum to Path,function/refnum
+1425,VI Library,other
+1426,Current VI's Path,panel
+1427,Default Directory,other
+1430,Open Device,file-io
+1431,Write Device,file-io
+1432,Read Device,file-io
+1433,Device Control/Status,panel
+1434,Type and Creator,other
+1435,Temporary Directory,other
+1502,String Length,panel
+1503,String Subset,panel
+1505,Number To Exponential String,panel
+1506,Number To Fractional String,panel
+1510,Pick Line,other
+1511,Append True/False String,panel
+1512,Format Value,string
+1516,Select,numeric
+1531,Index String Array,panel
+1532,Match First String,panel
+1533,Match True/False String,panel
+1534,Scan Value,io-device
+1535,Match Pattern,string
+1536,Rotate String,panel
+1537,Reverse String,panel
+1538,Search/Split String,panel
+1539,Spreadsheet String To Array,panel
+1540,Array To Spreadsheet String,panel
+1600,Get Date/Time String,panel
+1603,Size Handle,other
+1604,Handle Peek,other
+1605,Handle Poke,other
+1606,Rotate Left With Carry,other
+1607,Rotate Right With Carry,other
+1608,String To Byte Array,panel
+1609,Byte Array To String,panel
+1610,Request Deallocation,other
+1700,Generate Occurrence,other
+1701,Wait on Occurrence,other
+1702,Set Occurrence,other
+1710,IP To String,panel
+1711,String To IP,panel
+1712,TCP Wait On Listener,io-device
+1713,TCP Close Connection,file-io
+1714,TCP Write,file-io
+1715,TCP Open Connection,file-io
+1716,TCP Read,file-io
+1717,TCP Create Listener,io-device
+1718,TCP Flattened Read,file-io
+1719,TCP Flattened Write,file-io
+1720,TCP Flex Read,file-io
+1721,TCP Flex Write,file-io
+1722,Wait For Activity,other
+1723,UDP Open,file-io
+1724,UDP Read,file-io
+1725,UDP Write,file-io
+1726,UDP Close,file-io
+1727,UDP Multicast Open,file-io
+1809,Array Size,array-cluster
+1814,Number To Boolean Array,array-cluster
+1815,Boolean Array To Number,array-cluster
+1830,String to Shared Variable,panel
+1831,Shared Variable to String,panel
+1900,Reverse 1D Array,array-cluster
+1901,Search 1D Array,array-cluster
+1902,Transpose 2D Array,array-cluster
+1903,Add Array Elements,array-cluster
+1904,Multiply Array Elements,array-cluster
+1905,Interpolate 1D Array,array-cluster
+1906,Rotate 1D Array,array-cluster
+1907,Array Max & Min,array-cluster
+1908,Split 1D Array,array-cluster
+1909,Threshold 1D Array,array-cluster
+1910,Or Array Elements,array-cluster
+1911,And Array Elements,array-cluster
+1912,Swap Vector Element,other
+1920,Property Node,other
+1921,Old VISA Open,file-io
+1922,VISA Close,file-io
+1923,VISA Find Resource,io-device
+1924,VISA Status Description,io-device
+1925,VISA Read,file-io
+1926,VISA Write,file-io
+1927,VISA Clear,io-device
+1928,VISA Read STB,file-io
+1929,VISA Assert Trigger,io-device
+1930,VISA In 16,io-device
+1931,VISA Out 16,io-device
+1932,VISA Map Address,io-device
+1933,VISA Unmap Address,io-device
+1934,VISA Peek 16,io-device
+1935,VISA Poke 16,io-device
+1936,VISA In 8,io-device
+1937,VISA Out 8,io-device
+1938,VISA Peek 8,io-device
+1939,VISA Poke 8,io-device
+1940,VISA Disable Event,structure
+1941,VISA Discard Events,structure
+1942,VISA Enable Event,structure
+1943,VISA Wait on Event,structure
+1944,VISA In 32,io-device
+1945,VISA Out 32,io-device
+1946,VISA Move In 8,io-device
+1947,VISA Move Out 8,io-device
+1948,VISA Move In 16,io-device
+1949,VISA Move Out 16,io-device
+1950,GPIB Write,file-io
+1951,GPIB Read,file-io
+1952,Wait for GPIB RQS,io-device
+1953,GPIB Trigger,io-device
+1954,GPIB Clear,io-device
+1955,GPIB Serial Poll,io-device
+1956,GPIB Misc,io-device
+1957,GPIB Initialization,file-io
+1958,GPIB Wait,io-device
+1959,GPIB Status,io-device
+1960,AllSpoll,other
+1961,DevClear,other
+1962,DevClearList,other
+1963,EnableLocal,other
+1964,EnableRemote,other
+1965,FindLstn,other
+1966,FindRQS,other
+1967,MakeAddr,numeric
+1968,PassControl,panel
+1969,PPoll,other
+1970,PPollConfig,file-io
+1971,PPollUnconfig,file-io
+1972,RcvRespMsg,other
+1973,ReadStatus,file-io
+1974,Receive,other
+1975,ReceiveSetup,other
+1976,ResetSys,other
+1977,Send,other
+1978,SendCmds,other
+1979,SendDataBytes,panel
+1980,SendIFC,other
+1981,SendList,other
+1982,SendLLO,other
+1983,SendSetup,other
+1984,SetRWLS,other
+1985,SetTimeOut,other
+1986,TestSRQ,other
+1987,TestSys,other
+1988,Trigger,other
+1989,TriggerList,other
+1990,WaitSRQ,other
+1991,VISA Move In 32,io-device
+1992,VISA Move Out 32,io-device
+1993,VISA Lock,io-device
+1994,VISA Unlock,io-device
+1995,VISA Peek 32,io-device
+1996,VISA Poke 32,io-device
+1997,VISA Memory Allocation,io-device
+1998,VISA Memory Free,io-device
+1999,Call Chain,other
+2000,Stacked Sequence Structure,structure
+2001,Case Structure,structure
+2002,For Loop,structure
+2003,While Loop #1,structure
+2004,Formula Node,structure
+2005,Numeric Constant,numeric
+2006,False Constant,numeric
+2007,String Constant,function/refnum
+2008,Text Ring (block diagram constant),function/refnum
+2009,Path Constant,function/refnum
+2038,Listbox Symbol Ring Constant,function/refnum
+2039,Error Ring Constant,function/refnum
+2040,Concatenate Strings,panel
+2041,Build Array,array-cluster
+2042,Index Array,array-cluster
+2044,Array Subset,array-cluster
+2045,Interleave 1D Arrays,array-cluster
+2046,Decimate 1D Array,array-cluster
+2047,Build Cluster Array,array-cluster
+2048,Unbundle,array-cluster
+2049,Bundle,array-cluster
+2050,Code Interface Node,other
+2051,State Diagram,structure
+2052,Event Structure,structure
+2053,Initialize Array,array-cluster
+2054,Diagram Disable Structure,structure
+2055,Reshape Array,array-cluster
+2056,Index & Bundle Cluster Array,array-cluster
+2057,Bundle By Name,array-cluster
+2058,Unbundle By Name,array-cluster
+2059,Convert Unit,other
+2060,Global Variable,other
+2061,Local Variable,other
+2062,Call Library Function Node,other
+2063,Tag Attribute Ring,panel
+2064,Conditional Disable Structure,structure
+2065,Register For Events,structure
+2066,Build Waveform,array-cluster
+2067,Get Waveform Components,other
+2068,Time Stamp (block diagram constant),structure
+2069,Flat Sequence Structure,structure
+2070,Array (block diagram constant),structure
+2071,Cluster Constant,array-cluster
+2072,ActiveX Container,other
+2073,Create User Event,structure
+2074,Generate User Event,structure
+2075,Destroy User Event,structure
+2076,Unregister For Events,structure
+2078,Register Event Callback,structure
+2080,Scan From String,panel
+2081,Format Into String,panel
+2082,Scan From File,file-io
+2083,Format Into File,file-io
+2084,Static VI Reference,other
+2085,Traditional DAQ Channel (block diagram constant),structure
+2086,VISA USB Control In,panel
+2087,VISA USB Control Out,panel
+2088,Combo Box Constant,numeric
+2090,Enum Constant,numeric
+2091,VI Server Reference,other
+2093,DAQmx Device Name (block diagram constant),structure
+2094,Class Specifier Constant,numeric
+2099,Control & Simulation Loop,panel
+2100,Dlg Numeric #1,other
+2102,Event Data Node,structure
+2104,Inline C Node,other
+2106,Variable Class Specifier Constant,numeric
+2110,Dlg String,panel
+2114,User Defined Tag (block diagram constant),structure
+2115,Simple String,panel
+2116,DAQmx Scale Name (block diagram constant),structure
+2117,DAQmx Terminal (block diagram constant),structure
+2118,DAQmx Physical Channel (block diagram constant),structure
+2119,DAQmx Analog Trigger Source (block diagram constant),structure
+2120,Color Box Constant,numeric
+2121,DAQmx Switch (block diagram constant),function/refnum
+2123,CAN Interface (block diagram constant),structure
+2124,CAN Channel (block diagram constant),structure
+2125,.NET Container,other
+2135,Flush Event Queue,structure
+2140,VISA In 64,io-device
+2141,VISA Out 64,io-device
+2142,VISA Peek 64,io-device
+2143,VISA Poke 64,io-device
+2144,VISA Move In 64,io-device
+2145,VISA Move Out 64,io-device
+2146,VISA Memory Allocation Ex,io-device
+2147,Merge Errors,other
+2150,TDMS Advanced Asynchronous Write (Data Ref),file-io
+2151,TDMS Advanced Asynchronous Read (Data Ref),file-io
+2152,TDMS Configure Asynchronous Writes (Data Ref),file-io
+2153,TDMS Configure Asynchronous Reads (Data Ref),file-io
+2154,TDMS Get Asynchronous Write Status (Data Ref),file-io
+2155,TDMS Get Asynchronous Read Status (Data Ref),file-io
+2156,TDMS In Memory Open,file-io
+2157,TDMS In Memory Close,file-io
+2158,TDMS In Memory Read Bytes,file-io
+2159,TDMS Delete Data,array-cluster
+2194,Fork,other
+2195,Join,other
+2196,Region,other
+2197,Junction,other
+2198,State,other
+2199,Multirate Structure,structure
+2200,Compound Arithmetic,other
+2201,Expression Node,numeric
+2250,Generate User-Defined Trace Event,structure
+2300,VISA Refnum to Session,io-device
+2301,VISA Set I/O Buffer Size,io-device
+2302,VISA Flush I/O Buffer,io-device
+2303,VISA Move,io-device
+2304,VISA GPIB Control REN,panel
+2305,VISA VXI Cmd or Query,io-device
+2306,Refnum to Session,other
+2307,Session to Refnum,other
+2308,VISA Open,file-io
+2309,VISA Assert Interrupt Signal,io-device
+2310,VISA Assert Utility Signal,io-device
+2311,VISA Map Trigger,io-device
+2312,VISA Unmap Trigger,io-device
+2313,VISA Read To File,file-io
+2314,VISA Write From File,file-io
+2315,VISA GPIB Command,io-device
+2316,VISA GPIB Control ATN,panel
+2317,VISA GPIB Pass Control,panel
+2318,VISA GPIB Send IFC,io-device
+2319,Register Session,other
+2320,Unregister Session,other
+2321,Free Label,other
+2322,FPGA Refnum to Session,other
+2350,Merge Signals,other
+2351,Split Signals,array-cluster
+2352,While Loop #2,structure
+2353,Feedback Node,other
+2354,Call Parent Method,other
+2357,MathScript Node,other
+2360,In Place Element Structure,structure
+2400,Always Copy,other
+2401,Swap Values,other
+2402,Coerce To Type,other
+2403,RecomposeArray,array-cluster
+2404,DecomposeVariant,array-cluster
+2405,RecomposeVariant (warning: dangerous),array-cluster
+2406,DecomposeLockDataValRef,other
+2407,RecomposeUnlockDataValRef (warning: dangerous),other
+2408,New Data Value Reference,other
+2409,Delete Data Value Reference,array-cluster
+2410,Leak Variant Value Reference,array-cluster
+2411,Unleak Variant Value Reference,array-cluster
+2412,DecomposeArray,array-cluster
+2413,To Probe String,panel
+2900,Simple Numeric,other
+2905,Color Box Thin Border,other
+3000,Numeric Control (classic),function/refnum
+3001,Numeric Indicator (classic),function/refnum
+3002,Simple Vertical Slide,other
+3003,Simple Horizontal Slide,other
+3004,Classic Vertical Slide,other
+3005,Knob (classic),function/refnum
+3006,Dlg Numeric #2,other
+3007,Vertical Pointer Slide (classic),other
+3008,Framed Color Box (classic),other
+3009,Vertical Fill Slide (classic),other
+3010,Horizontal Slide (classic),other
+3011,Horizontal Pointer Slide (classic),other
+3012,Horizontal Fill Slide (classic),other
+3013,Classic Color Box,other
+3014,Text Ring (classic),function/refnum
+3015,Pict Ring (classic),function/refnum
+3016,Text & Pict Ring (classic),function/refnum
+3017,Menu-Popup Ring,panel
+3018,Menu Ring (classic),function/refnum
+3019,Recessed Menu Ring,panel
+3020,Tank (classic),function/refnum
+3021,Thermometer (classic),other
+3022,Classic Color Ramp,other
+3023,Enum (classic),other
+3030,Meter (classic),other
+3040,Gauge (classic),function/refnum
+3050,Dial (classic),other
+3060,Text Ring (system),panel
+3061,Pulldown Menu Ring,panel
+3062,Enum (system),other
+3070,Atmospheric Tank (classic),function/refnum
+3071,Horizontal Tank,panel
+3072,Hopper #2,other
+3073,Bin #1,other
+3074,Open Tank (shaded classic),function/refnum
+3075,Pressure Tank (flat),panel
+3100,Round Button,panel
+3101,Square Button,panel
+3102,Flat Round Button,panel
+3103,Flat Square Button,panel
+3104,Round Light,numeric
+3105,Square Light,numeric
+3106,Round Radio Button,panel
+3107,Square Radio Button,panel
+3108,Horizontal Switch,panel
+3109,Vertical Switch,panel
+3110,Horizontal Toggle Switch (classic),function/refnum
+3111,Vertical Toggle Switch (classic),function/refnum
+3112,Round Push Button (profile),panel
+3113,Square Push Button (profile),panel
+3114,Classic Horizontal Slide Switch,function/refnum
+3115,Vertical Slide Switch (classic),function/refnum
+3116,LED Button,panel
+3117,Checkbox (classic),other
+3118,Round Push Button,panel
+3119,Square Push Button,panel
+3120,Round LED (classic),function/refnum
+3121,Square LED (classic),function/refnum
+3122,Labeled Round Button,panel
+3123,Labeled Square Button,panel
+3124,Labeled Rectangular Button,panel
+3125,Labeled Oblong Button,panel
+3127,Round Stop Button,panel
+3128,Rectangular Stop Button,panel
+3130,OK Button (system),panel
+3131,Cancel Button (system),panel
+3132,Checkbox (system),other
+3133,Radio Button (system),panel
+3134,Platform Flat Square Button,panel
+3135,Bitpack to Array,array-cluster
+3136,Unbitpack from Array,array-cluster
+3150,OLE Variant,array-cluster
+3200,String Control (classic),function/refnum
+3201,String Indicator (classic),function/refnum
+3203,File Path Control (classic),function/refnum
+3204,File Path Indicator (classic),function/refnum
+3210,Digital Data (classic),other
+3300,Array (classic),array-cluster
+3304,Combo Box (classic),other
+3310,Variant,array-cluster
+3317,DAQmx Scale Name (classic),io-device
+3318,DAQmx Device Name (classic),io-device
+3319,DAQmx Terminal (classic),io-device
+3320,Traditional DAQ Channel (classic),io-device
+3329,User Defined Tag (classic),other
+3330,Tab Control (classic),function/refnum
+3331,Tab Control (system),panel
+3332,Tab Control (modern),panel
+3335,DAQmx Physical Channel (classic),io-device
+3336,DAQmx Analog Trigger Source (classic),io-device
+3337,DAQmx Switch (classic),function/refnum
+3339,CAN Interface (classic),io-device
+3340,CAN Channel (classic),io-device
+3400,Cluster (classic),array-cluster
+3402,Data Log File Refnum,file-io
+3405,Device Refnum,other
+3406,Occurrence Refnum,other
+3407,TCP Network Connection Refnum,io-device
+3408,Byte Stream File Refnum,file-io
+3409,VISA resource name (classic),io-device
+3410,Automation Refnum,other
+3412,Application Refnum,other
+3413,Menu Refnum,other
+3414,IVI Logical Name (classic),numeric
+3415,IMAQ Session,other
+3417,DataSocket Refnum,other
+3418,UDP Network Connection Refnum,io-device
+3419,Control Refnum,function/refnum
+3420,IVI Logical Name (block diagram constant),structure
+3421,VISA Resource Name,io-device
+3422,VI Refnum,other
+3423,Notifier Refnum,other
+3424,Queue Refnum,other
+3426,User Defined Refnum Tag (block diagram constant),structure
+3428,User Defined Refnum,other
+3429,User Defined Refnum Tag (classic),other
+3430,DAQmx Global Channel (block diagram constant),structure
+3434,DAQmx Task Name (block diagram constant),structure
+3435,Event Callback Refnum,structure
+3439,FieldPoint IO Point (classic),other
+3440,FieldPoint IO Point (block diagram constant),structure
+3441,.NET Refnum,other
+3442,DAQmx Task Name (classic),io-device
+3443,DAQmx Global Channel (classic),io-device
+3448,Motion Resource (classic),other
+3449,Motion Resource (block diagram constant),structure
+3450,IrDA Network Connection Refnum,other
+3454,User Defined Refnum Tag Flatten (classic),other
+3457,LabVIEW Object,other
+3468,Bluetooth Network Connection Refnum,other
+3470,CAN Task (classic),io-device
+3471,CAN Task (block diagram constant),structure
+3472,Shared Variable Control (classic),function/refnum
+3473,Shared Variable Constant,numeric
+3474,FIFO Refnum,other
+3476,Data Value Reference,other
+3477,TDMS File,file-io
+3478,Variable Name Constant,numeric
+3500,XY Graph (classic),function/refnum
+3501,Waveform Chart (classic),function/refnum
+3504,Waveform Graph (classic),function/refnum
+3505,PixMap,other
+3506,User Item,other
+3507,PixMap (warning: dangerous),other
+3508,2D Picture,other
+3509,Intensity Chart (classic),function/refnum
+3510,Intensity Graph (classic),function/refnum
+3511,Digital Waveform Graph (classic),function/refnum
+3600,Raised Box (classic),other
+3601,Recessed Box,other
+3602,Flat Box,other
+3603,Raised Circle,other
+3604,Recessed Circle,other
+3605,Flat Circle,other
+3606,Raised Frame,other
+3607,Recessed Frame (modern),other
+3608,Flat Frame,other
+3609,Raised Rounded Box,numeric
+3610,Recessed Rounded Box,numeric
+3611,Flat Rounded Box,numeric
+3612,Raised Left Triangle,other
+3613,Raised Right Triangle,other
+3614,Raised Up Triangle,other
+3615,Raised Down Triangle,other
+3616,Recessed Left Triangle,other
+3617,Recessed Right Triangle,other
+3618,Recessed Up Triangle,other
+3619,Recessed Down Triangle,other
+3620,Flat Left Triangle,other
+3621,Flat Right Triangle,other
+3622,Flat Up Triangle,other
+3623,Flat Down Triangle,other
+3624,Recessed Frame (system),other
+3625,Colored Rectangle (broken?),numeric
+3626,Line (thin),other
+3627,"Line (chiseled, thin)",panel
+3628,Line with Arrow (thin),other
+3629,Line (thick),other
+3630,"Line (chiseled, thick)",panel
+3631,Line with Arrow (thick),other
+3632,"Line (chiseled, system)",panel
+3633,Horizontal Smooth Box,other
+3634,Vertical Smooth Box,other
+3635,Lowered Box (thick),other
+3636,Horizontal Button Box,panel
+3637,Raised Box (modern),other
+3638,Lowered Rounded Box,numeric
+3700,Left Rect Valve (flat),other
+3701,Left Bow Valve (flat),other
+3702,Up Rect Valve (flat),other
+3703,Up Bow Valve (flat),other
+3704,Right Rect Valve (flat),other
+3705,Right Bow Valve (flat),other
+3706,Down Rect Valve (flat),other
+3707,Down Bow Valve (flat),other
+3708,Left Up Elbow (shaded),other
+3709,Left Tee (shaded),other
+3710,Horiz Pipe (shaded),other
+3711,Left Down Elbow (shaded),other
+3712,Up Tee (shaded),other
+3713,Left Pump (shaded),other
+3714,Right Up Elbow (shaded),other
+3715,Right Tee (shaded),other
+3716,Vert Pipe (shaded),other
+3717,Right Down Elbow (shaded),other
+3718,Down Tee (shaded),other
+3719,Right Pump (shaded),other
+3720,Motor (shaded),other
+3800,Left Rect Valve (outline),other
+3801,Left Bow Valve (outline),other
+3802,Up Rect Valve (shaded),other
+3803,Up Bow Valve (outline),other
+3804,Right Rect Valve (outline),other
+3805,Right Bow Valve (outline),other
+3806,Down Rect Valve (outline),other
+3807,Down Bow Valve (outline),other
+3808,Left Up Elbow (flat),other
+3809,Left Tee (flat),other
+3810,Horiz Pipe (flat),other
+3811,Left Down Elbow (flat),other
+3812,Up Tee (flat),other
+3813,Left Pump (flat),other
+3814,Right Up Elbow (flat),other
+3815,Right Tee (flat),other
+3816,Vert Pipe (flat),other
+3817,Right Down Elbow (flat),other
+3818,Down Tee (flat),other
+3819,Right Pump (flat),other
+3820,Motor (flat),other
+3821,Horiz Line,other
+3822,Vert Line,other
+3823,Up Arrow,other
+3824,Down Arrow,other
+3825,Right Arrow,other
+3826,Left Arrow,other
+3827,Conveyer,other
+3828,Exchanger,other
+3829,Furnace,other
+3830,Rotary Feeder,other
+3831,Agitator,other
+3832,Compressor,other
+3833,Check Valve,other
+3900,Invoke Node,other
+3901,Call By Reference,other
+3904,Constructor Node,other
+3906,MathScript Call By Reference,other
+3910,Replace Array Subset,array-cluster
+3911,Insert Into Array,array-cluster
+3912,Delete From Array,array-cluster
+3913,Replace Substring,panel
+3914,Search and Replace String,panel
+3915,Add (with error terminals),numeric
+3916,Subtract (with error terminals),numeric
+3917,Multiply (with error terminals),numeric
+3918,Divide (with error terminals),numeric
+5555,Time Stamp Control (classic),function/refnum
+5556,Time Stamp Indicator (classic),function/refnum
+5560,To Time Stamp,other
+5561,To Fixed-Point,other
+5562,Clear Fixed-Point Overflow Status,other
+5563,Remove Fixed-Point Overflow Status,other
+5564,Include Fixed-Point Overflow Status,other
+5565,Fixed-Point Overflow?,other
+5566,Fixed-Point to Integer Cast,other
+5567,Integer to Fixed-Point Cast,other
+5570,Timed Loop,structure
+5573,Timed Sequence,structure
+5690,Dynamic FPGA Interface Cast,other
+5691,Open Dynamic Bitfile Reference,file-io
+8000,Automation Open,file-io
+8001,Automation Close,file-io
+8002,To OLE Variant,array-cluster
+8003,Variant To Data,array-cluster
+8010,Open VI Reference,file-io
+8011,Close Reference,file-io
+8012,Open Application Reference,file-io
+8013,Open VI Object Reference,file-io
+8014,New VI,other
+8015,New VI Object,other
+8016,To More Specific Class,other
+8017,To More Generic Class,other
+8018,Preserve Run-Time Class,other
+8050,Open/Create/Replace File,array-cluster
+8051,Read from Binary File,file-io
+8052,Close File,file-io
+8053,Copy,other
+8054,Open/Create/Replace Datalog,array-cluster
+8055,Create Folder,other
+8056,Delete,array-cluster
+8057,Deny Access,other
+8058,File Dialog,file-io
+8059,Flush File,file-io
+8061,Get Datalog Position,numeric
+8062,Get File Position,file-io
+8063,Get File Size,file-io
+8064,Get Number of Records,other
+8065,Get Permissions,other
+8066,Get Type and Creator,other
+8067,Get Volume Info,other
+8068,Move,other
+8069,Read Datalog,file-io
+8070,Read from Text File,file-io
+8072,Set Datalog Position,numeric
+8073,Set File Position,file-io
+8074,Set File Size,file-io
+8075,Set Number of Records,other
+8076,Set Permissions,other
+8077,Set Type and Creator,other
+8078,Write to Binary File,file-io
+8079,Write Datalog,file-io
+8080,Write to Text File,file-io
+8081,File Dialog (deprecated),file-io
+8082,File/Directory Info,file-io
+8083,List Folder,other
+8100,Format Date/Time String,panel
+8101,Scan String For Tokens,panel
+8102,IVI New Session,other
+8103,IVI Delete Session,array-cluster
+8201,To Variant,array-cluster
+8202,Flattened String To Variant,panel
+8203,Variant To Flattened String,panel
+8204,Set Variant Attribute,array-cluster
+8205,Get Variant Attribute,array-cluster
+8206,Delete Variant Attribute,array-cluster
+8207,Set Waveform Attribute,other
+8208,Get Waveform Attribute,other
+8209,Delete Waveform Attribute,array-cluster
+8400,Flatten To XML,file-io
+8401,Unflatten From XML,file-io
+8500,Build Matrix,array-cluster
+8501,Get Matrix Diagonal,other
+8502,Get Matrix Elements,other
+8503,Get Submatrix,other
+8504,Set Matrix Diagonal,other
+8505,Set Matrix Elements,other
+8506,Set Submatrix,other
+8507,Matrix Size,other
+8508,Resize Matrix,other
+8509,Transpose Matrix,array-cluster
+9000,Current VI's Menubar,other
+9001,Get Menu Selection,numeric
+9002,Enable Menu Tracking,other
+9003,Insert Menu Items,array-cluster
+9004,Delete Menu Items,array-cluster
+9005,Get Menu Item Info,other
+9006,Set Menu Item Info,other
+9007,Get Menu Short Cut Info,other
+9020,MATLAB script,other
+9101,Obtain Notifier,other
+9102,Release Notifier,other
+9103,Get Notifier Status,other
+9104,Send Notification,other
+9105,Wait on Notification,other
+9106,Wait on Notification from Multiple,other
+9107,Cancel Notification,io-device
+9108,Obtain Queue,other
+9109,Release Queue,other
+9110,Get Queue Status,other
+9111,Enqueue Element,other
+9112,Preview Queue Element,other
+9113,Dequeue Element,other
+9114,Flush Queue,other
+9129,Enqueue Element At Opposite End,other
+9130,Lossy Enqueue Element,other
+9131,Wait on Notification with Notifier History,other
+9132,Wait on Notification from Multiple with Notifier History,other
+9140,IrDA Create Listener,other
+9141,IrDA Discover,other
+9142,IrDA Open Connection,file-io
+9143,IrDA Wait On Listener,other
+9144,IrDA Close Connection,file-io
+9145,IrDA Read,file-io
+9146,IrDA Write,file-io
+9147,Bluetooth Wait On Listener,other
+9148,Bluetooth Close Connection,file-io
+9149,Bluetooth Read,file-io
+9150,Bluetooth Write,file-io
+9151,Bluetooth Create Listener,other
+9152,Bluetooth Discover,other
+9153,Bluetooth Open Connection,file-io
+9154,Get Drag Drop Data,other
+11163,Get Fixed-Point Components,other
+21000,Knob (modern),panel
+21001,Push Button,panel
+21002,Rocker,other
+21003,Numeric Control (modern),panel
+21004,Numeric Indicator (modern),panel
+21005,Vertical Toggle Switch (modern),panel
+21006,Tank (modern),panel
+21007,Thermometer (modern),other
+21008,Meter (modern),other
+21009,Gauge (modern),panel
+21010,Waveform Chart,panel
+21011,Slide Switch,panel
+21012,Round LED (modern),panel
+21013,Square LED (modern),panel
+21014,Vertical Fill Slide (modern),other
+21015,Text Button,panel
+21017,Vertical Pointer Slide (modern),other
+21019,Framed Color Box (modern),other
+21020,Split Button,panel
+21100,Horizontal Fill Slide (modern),other
+21101,Horizontal Pointer Slide (modern),other
+21102,Horizontal Progress Bar (modern),other
+21104,Vertical Progress Bar (modern),other
+21106,Horizontal Graduated Bar,other
+21107,Vertical Graduated Bar,other
+21110,Horizontal Scrollbar,other
+21111,Vertical Scrollbar,other
+21216,Digital Data (modern),other
+21230,Stop Button,panel
+21333,Mixed Checkbox (system),other
+21600,Menu Ring (modern),panel
+21601,Text Ring (modern),panel
+21602,Pict Ring (modern),panel
+21603,Text & Pict Ring (modern),panel
+21604,Combo Box (modern),other
+21605,Enum (modern),other
+21607,Cluster (modern),array-cluster
+21608,Array (modern),array-cluster
+21700,Horizontal Toggle Switch (modern),panel
+21701,String Control (modern),panel
+21702,String Indicator (modern),panel
+21703,Waveform Graph (modern),panel
+21716,XY Graph (modern),panel
+21717,Waveform Chart (modern),panel
+21718,Digital Waveform Graph (modern),panel
+21719,Intensity Chart (modern),panel
+21720,Intensity Graph (modern),panel
+21721,Mixed Signal Graph,panel
+21730,File Path Control (modern),panel
+21731,File Path Indicator (modern),panel
+21732,Dial (modern),other
+21733,Traditional DAQ Channel (modern),io-device
+21736,IVI Logical Name (modern),numeric
+21737,VISA resource name (modern),io-device
+21738,OK Button (modern),panel
+21739,Cancel Button (modern),panel
+21740,Vert Rocker,other
+21741,Vertical Slide Switch (modern),panel
+21745,User Defined Refnum Tag (modern),other
+21747,User Defined Refnum Tag Flatten (modern),other
+21749,User Defined Tag (modern),other
+21751,Atmospheric Tank (modern),panel
+21752,Open Tank (flat classic),function/refnum
+21753,Pressure Tank (shaded),panel
+21754,Hopper #1,other
+21755,Bin #2,other
+21760,Left Rect Valve (shaded),other
+21761,Left Bow Valve (shaded),other
+21762,Up Rect Valve (outline),other
+21763,Up Bow Valve (shaded),other
+21764,Right Rect Valve (shaded),other
+21765,Right Bow Valve (shaded),other
+21766,Down Rect Valve (shaded),other
+21767,Down Bow Valve (shaded),other
+21770,DAQmx Global Channel (modern),io-device
+21773,DAQmx Device Name (modern),io-device
+21774,DAQmx Analog Trigger Source (modern),io-device
+21775,DAQmx Scale Name (modern),io-device
+21776,DAQmx Switch (modern),panel
+21777,DAQmx Physical Channel (modern),io-device
+21778,DAQmx Task Name (modern),io-device
+21781,DAQmx Terminal (modern),io-device
+21784,FieldPoint IO Point (modern),other
+21787,Motion Resource (modern),other
+21789,CAN Task (modern),io-device
+21790,Table (modern),panel
+21791,Multicolumn Listbox (modern),panel
+21792,Listbox (modern),panel
+21793,Tree (modern),panel
+21794,Tree (system),panel
+21796,Table (classic),function/refnum
+21797,Table (system),panel
+21798,Multicolumn Listbox (system),panel
+21799,Multicolumn Listbox (classic),function/refnum
+21805,Listbox (system),panel
+21806,Listbox (classic),function/refnum
+21810,SubPanel,other
+21811,SubPanel (Classic),other
+21814,Shared Variable Control (modern),panel
+21815,CAN Interface (modern),io-device
+21817,CAN Channel (modern),io-device
+21819,Tree (classic),function/refnum
+21820,Plug-In Control,panel
+21823,SubPanel (System),other
+21860,Vertical Splitter Bar,array-cluster
+21861,Horizontal Splitter Bar,array-cluster
+21862,Vertical Splitter Bar (Classic),array-cluster
+21863,Horizontal Splitter Bar (Classic),array-cluster
+21864,Vertical Splitter Bar (System),array-cluster
+21865,Horizontal Splitter Bar (System),array-cluster
+21900,Spin Control (system),panel
+21901,Vertical Pointer Slide (system),other
+21902,Horizontal Pointer Slide (system),other
+21903,Vertical Slide (system),other
+21904,Horizontal Slide (system),other
+21905,Dlg Horiz Scrollbar,other
+21906,Dlg Vert Scrollbar,other
+21909,Vertical Progress Bar (system),other
+21910,Horizontal Progress Bar (system),other
+21913,Time Stamp Control (modern),panel
+21914,Time Stamp Indicator (modern),panel
+21917,Combo Box (system),other
+21919,Numeric Control (system),panel
+21920,String Control (system),panel
+21922,File Path Control (system),panel
+21924,CheckBox (modern),other
+21925,Pict Ring (system),panel
+21950,DAQmx Device Name (system),io-device
+21951,DAQmx Analog Trigger Source (system),io-device
+21952,DAQmx Scale Name (system),io-device
+21953,DAQmx Switch (system),panel
+21954,DAQmx Physical Channel (system),io-device
+21955,DAQmx Terminal (system),io-device
+21957,DAQmx Global Channel (system),io-device
+21959,DAQmx Task Name (system),io-device
+21960,Label (modern),other
+21961,Label (system),other
+21963,CAN Task (system),io-device
+21964,CAN Interface (system),io-device
+21966,CAN Channel (system),io-device
+21967,Time Stamp Control (system),panel
+22001,Radio Buttons (modern),panel
+22002,Radio Buttons (system),panel
+22003,Radio Buttons (classic),function/refnum
+23000,Unpackage Matrix,other
+23001,Package Matrix,other
+23050,Inverse Cosecant,io-device
+23051,Inverse Secant,io-device
+23052,Inverse Cotangent,numeric
+23053,Hyperbolic Cosecant,io-device
+23054,Hyperbolic Secant,io-device
+23055,Hyperbolic Cotangent,numeric
+23056,Inverse Hyperbolic Cosecant,io-device
+23057,Inverse Hyperbolic Secant,io-device
+23058,Inverse Hyperbolic Cotangent,numeric
+23059,Square,numeric
+23060,Re/Im To Polar,other
+23061,Polar To Re/Im,other
+23062,Y-th Root of X,other
+23063,Empty Array?,array-cluster
+23064,Floating Point Equal?,numeric
+23065,Sort Array of String,panel
+23066,Text to UTF-8,other
+23067,UTF-8 to Text,other
+23068,Transpose 1D Array,array-cluster
+23500,Carriage Return Constant,numeric
+23501,Line Feed Constant,numeric
+23502,Tab Constant,function/refnum
+23503,Empty String Constant,function/refnum
+23504,Pi,other
+23505,Pi Multiplied By 2,other
+23506,Pi Divided By 2,numeric
+23507,Reciprocal Of Pi,other
+23508,Natural Logarithm Of Pi,numeric
+23509,Negative Infinity,file-io
+23510,Natural Logarithm Base,numeric
+23511,Reciprocal Of e,other
+23512,Base 10 Logarithm Of e,numeric
+23513,Natural Logarithm Of 10,numeric
+23514,Natural Logarithm Of 2,numeric
+23515,Positive Infinity,file-io
+23516,Planck's Constant (J/Hz),numeric
+23517,Elementary Charge (C),other
+23518,Speed Of Light In Vacuum (m/sec),other
+23519,Gravitational Constant (N m2/kg2),numeric
+23520,Avogadro Constant (1/mol),numeric
+23521,Rydberg Constant (1/m),numeric
+23522,Molar Gas Constant (J/(mol K)),numeric
+23523,Empty Path Constant,function/refnum
+23524,Not A Path Constant,function/refnum
+23525,End of Line Constant,numeric
+23526,Not a Refnum Constant,numeric
+23527,Not a Shared Variable,other
+23528,Machine Epsilon,other
+23776,3D Picture,other
+23777,Array Interface Control,panel
+23778,Shared Variable,other
+23779,Open Variable Connection,file-io
+23780,Multi-Segment Pipe,other
+23781,Read Variable,file-io
+23782,Write Variable,file-io
+23783,Close Variable Connection,file-io
+23784,Scanned Variable Read,file-io
+23785,Direct Variable Read,file-io
+23786,Read Variable with Timeout,file-io
+23787,Scanned Variable Write,file-io
+23788,Direct Variable Write,file-io
+23789,Write Variable with Timeout,file-io
+23790,Open and Verify Variable Connection,file-io
+23791,Open Variable Connection in Background,file-io
+23793,Create Network Stream Endpoint,other
+23794,Destroy Stream Endpoint,other
+23795,Create Unique Network Stream Endpoint,other
+23796,Create Stream,other
+23797,Read Single Element from Stream,file-io
+23798,Write Single Element to Stream,file-io
+23802,Search Variable Container,string
+23803,Read Multiple Elements from Stream,file-io
+23804,Write Multiple Elements to Stream,file-io
+23806,Create Unique Network Stream Writer Endpoint,file-io
+23807,Create Unique Network Stream Reader Endpoint,file-io
+23808,Flush Stream,other
+23810,Create Network Stream Writer Endpoint,file-io
+23811,Create Network Stream Reader Endpoint,file-io
+24000,RT FIFO Create,other
+24001,RT FIFO Read,file-io
+24002,RT FIFO Write,file-io
+24003,RT FIFO Delete,array-cluster
+24110,TDMS Write,file-io
+24111,TDMS Read,file-io
+24112,TDMS Open,file-io
+24113,TDMS Close,file-io
+24114,TDMS Set Properties,file-io
+24115,TDMS Get Properties,file-io
+24116,TDMS List Contents,file-io
+24117,TDMS Flush,file-io
+24118,TDMS Write IP,file-io
+24119,TDMS Defragment,file-io
+24120,TDMS Refnum To File ID,file-io
+24130,CPU Information,string
+24131,Current Processor ID,other
+24132,Data Cache Size,other
+24133,Number of Cache Levels,other
+24134,Data Value Reference Constant,numeric
+24135,Preallocated Read from Binary File,file-io
+24201,Flatten To JSON,file-io
+24202,Unflatten From JSON,file-io
+24203,Set Control Values by Index,panel
+24204,Get Control Values by Index,panel
+32500,Smoothed Oval,other
+32501,Vertical Gradient Oval,other
+32502,Horizontal Gradient Oval,other
+32503,Vertical Gradient Rectangle,numeric
+32504,Horizontal Gradient Rectangle,numeric
+32505,Smoothed Rounded Rectangle,numeric
+32506,Vertical Gradient Rounded Rectangle,numeric
+32507,Horizontal Gradient Rounded Rectangle,numeric
+32508,Rounded Rectangle with Shadow,numeric
+32509,Oval with Shadow,other
+32513,Eased Corner Rectangle,numeric
+32514,Dlg Mac Group Box,other
+32600,Gauge for Simon,panel
