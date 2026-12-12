@@ -19,7 +19,7 @@
 | AIXML 能把 VI 写出来吗 | ✅ 能 | `lvai_convert_aixml_to_vi`：validate 0.4 s + convert 0.2 s，产物 4 459 B |
 | 写出来的 VI 能读回 AIXML 吗 | ✅ 能，0.3 s | 同一 VI → 8 行声明（744 B），含 uid 与连线网名 |
 | 能在已生成的 VI 上就地改吗（2018） | ✅ 能 | 已加控件 + Add 节点 + 3 根线并 `run` 出值 |
-| 能在 2026 上就地改吗 | ⚠️ 部分 | 能开（0.00 s）、能读属性；`Panel`→`FP.*` 命名空间未适配 |
+| 能在 2026 上就地改吗 | ⚠️ 部分 | 能开（0.00 s）、能读属性、**能跑值**；改图仍缺 26 版 worker/类名适配 |
 | 工程增删必须用 GUI 吗 | ❌ 不必 | `.lvproj` 是 XML，`lvproj_edit.py` 自测 451→452→451 全绿 |
 
 ## 2. 2026 会话：三处补丁才连得上
@@ -103,10 +103,27 @@ XML 可解析: 是 | Item 总数=451 | 其中 VI=405
 可批量、可 diff、可回滚、可进 CI——这比 GUI 点击彻底，也与“工程必须手工维护”（R3 结论）不矛盾：
 手工维护的是**语义**，格式本身完全可以程序写。
 
+### 4.5 纯 AIXML 四面往返（不经过 Scripting）——实跑 PASS
+
+在 8 行样例上**手改两行**（加 `Y2` 指示器 + 一个 `Add` 节点，`Y2 = X + K`），再走 `validate → convert`：
+
+```
+validate_v2 : 0.4 s   5 个面板对象 + 3 个节点   wires routed: 6, left generic: 0
+convert_v2  : 0.2 s   4 623 B（v1 为 4 459 B）
+2026 打开   : nodes = 3（v1 为 2）—— 新增节点确实落进 VI
+2026 实跑   : X=5, K=2, B=3 → Y=13.0, Y2=7.0   → VERDICT: PASS
+```
+
+这条链**没有任何 Scripting 参与**：VI → AIXML（读回）→ 改声明 → AIXML → VI（重生成）→ 跑值。
+它证明“改 VI”可以不靠 IDE：**改的是声明，不是图。**
+
 ## 5. 边界（本轮没能闭环的）
 
 1. **AIXML 产物回不到 2018**：composer 写 2020+ 格式，2018 报 `0x465 文件版本比当前 LabVIEW 版本新`。所以“AIXML 写 + 2018 改”跨版本不可组合；要么全程 2026，要么全程 2018。
-2. **2026 的就地编辑**：`VI.Panel` 二次调用报 1026，`find('Control')` 为 0，`traverse Indicator` 报 1092。需要一张 26 版属性/类名映射表（本轮已列出 10 个已探测项，可作为表的起点）。
+2. **2026 的就地编辑**：属性读取本身可用（`Name/Path/Panel/Diagram/ConnectorPane` 全 OK，且 `run` 能跑出 `Y=13, Y2=7`），但有两个坑：
+   (a) **顺序敏感**：先 `find`/`traverse` 再 `prop_get`，后者全部报 1026；
+   (b) 改图依赖的 worker 参数名（`SetControlValue('p', …)`）在 26 上对不上，`traverse Indicator` 报 1092。
+   `IDispatch` 类型信息能拿到（`GetTypeInfoCount=1`、`cFuncs=228`），但 `GetNames` 全为空，无法自动枚举属性名——映射表仍需逐项探测（本轮已列 10 项）。
 3. **lvproj 增删未做“LabVIEW 打开验证”**：自测只保证 XML 合法与条目计数正确；工程结构语义（例如加到哪个 Folder、是否需要 `<Property>`）仍由人决定。
 
 ## 6. 复现
