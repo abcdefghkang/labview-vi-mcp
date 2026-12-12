@@ -2,7 +2,7 @@
 
 > 本文件是**滚动看板**，只回答三个问题：方向在哪、走到哪了、现在能/不能做什么。
 > 每轮研究结束更新本文件与 `06-best-practices.md`，详细论证仍在 `20~24-*.md` 等单轮文档里。
-> 最近更新：Round 45（2026-12-13，真实工程面板重建：calib 面板 51 元素，**位置 49/49 零误差、尺寸 0/49**——Scripting 不能写尺寸，必须 Scripting 定位 + FPHb 改尺寸两条腿；`Control.Position` 只吃 2 元组，见 [45-real-panel-rebuild.md](45-real-panel-rebuild.md)）。上一轮 Round 44（Scripting 能力矩阵 30 项 29 PASS，见 [44-scripting-capability-matrix.md](44-scripting-capability-matrix.md)）。
+> 最近更新：Round 46（2026-12-13，**真实 VI 就地修改**：在 `系统校准(APSC).vi`（708 KB / 84 控件 / 94 结构）副本上加 Add 节点、连 3 根线、移动控件、改标签、新增控件，保存 589 KB 后重开验证 85 控件全部有效；同时钉死两条天花板——**控件高度不可写**、**事件驱动顶层 VI 不能清空重建**（1055/1026）；并证明启发式 manifest 坐标只有 16% 正确，必须用 Scripting 读真值，见 [46-real-vi-inplace-edit.md](46-real-vi-inplace-edit.md)）。上一轮 Round 45（真实工程面板重建：calib 面板位置 49/49 零误差、尺寸 0/49，见 [45-real-panel-rebuild.md](45-real-panel-rebuild.md)）。
 
 ---
 

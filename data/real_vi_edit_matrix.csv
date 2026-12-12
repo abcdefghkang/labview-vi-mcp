@@ -1,0 +1,18 @@
+capability,result,evidence
+读全量控件,PASS,84 控件（类名/标签/Bounds Rect）
+移动控件,PASS,816538->900640 重开一致
+改 Label 文本,PASS,重开一致
+改 Caption 文本,PARTIAL,退出 写入成功但重开读回 False
+改标签颜色,PASS,TextColors=[200] 无报错
+新增控件,PASS,84->85
+删除对象,PARTIAL,error 1055 部分对象不可删
+框图上加 Add 节点,PASS,(200700) 端子 x+y/y/x
+连 3 根线,PASS,线数 1354 保持
+保存,PASS,708486->589605 B
+重开验证,PASS,85 控件 新标签在 旧标签消失
+清空整个框图重建,FAIL,1055 + 1026 引用失效
+写 Control.Bounds,FAIL,error 1 只读
+写 Control.Size:Width,FAIL,仅 String/Table 有
+写 Numeric.Height,FAIL,error 1
+new_object bounds 指定尺寸,PARTIAL,只对宽度生效 classic 数字控件高度固定 54
+启发式 manifest 坐标,FAIL,51 vs 真值 84 坐标一致 6/37
