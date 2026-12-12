@@ -2,7 +2,7 @@
 
 > 本文件是**滚动看板**，只回答三个问题：方向在哪、走到哪了、现在能/不能做什么。
 > 每轮研究结束更新本文件与 `06-best-practices.md`，详细论证仍在 `20~24-*.md` 等单轮文档里。
-> 最近更新：Round 44（2026-12-13，Scripting 能力矩阵 30 项 **29 PASS**：面板增删/位置/颜色/字号/可见性/禁用、7 类模块含常量赋值、连线含一对多扇出与删除，运行读值 20.0；两个坑：空结构未接必需端子会让 VI 断开、连接器窗格编辑期不可读，见 [44-scripting-capability-matrix.md](44-scripting-capability-matrix.md)）。上一轮 Round 43（原生对象与端子索引，2018/2026 各 1117 项逐项零差异，见 [43-native-object-and-terminal-index.md](43-native-object-and-terminal-index.md)）。
+> 最近更新：Round 45（2026-12-13，真实工程面板重建：calib 面板 51 元素，**位置 49/49 零误差、尺寸 0/49**——Scripting 不能写尺寸，必须 Scripting 定位 + FPHb 改尺寸两条腿；`Control.Position` 只吃 2 元组，见 [45-real-panel-rebuild.md](45-real-panel-rebuild.md)）。上一轮 Round 44（Scripting 能力矩阵 30 项 29 PASS，见 [44-scripting-capability-matrix.md](44-scripting-capability-matrix.md)）。
 
 ---
 
