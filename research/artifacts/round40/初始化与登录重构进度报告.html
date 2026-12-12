@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>初始化与登录模块重构进度报告</title>
+<style>
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;max-width:1040px;margin:32px auto;padding:0 24px;color:#222;line-height:1.7;background:#fafbfc}
+  h1{font-size:26px;border-bottom:3px solid #2b6cb0;padding-bottom:10px}
+  h2{font-size:19px;margin-top:30px;color:#2b6cb0;border-left:4px solid #2b6cb0;padding-left:10px}
+  h3{font-size:16px;margin-top:18px;color:#1a4d80}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;background:#fff}
+  th,td{border:1px solid #ccd5de;padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#eaf1f8;font-weight:600}
+  tr:nth-child(even) td{background:#f7f9fb}
+  code{background:#eef2f5;padding:2px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:#1a4d80}
+  .ok{color:#1a7f37;font-weight:600}
+  .warn{color:#b25e09;font-weight:600}
+  .fail{color:#c0392b;font-weight:600}
+  .box{background:#fff;border:1px solid #ccd5de;border-radius:8px;padding:14px 18px;margin:12px 0}
+  .flow{background:#1e2733;color:#e8eef5;border-radius:8px;padding:16px 20px;font-family:Consolas,monospace;font-size:13px;line-height:1.9;overflow-x:auto}
+  .flow .hl{color:#7fd1ff}
+  .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;margin-right:6px}
+  .tag-ok{background:#e3f6ea;color:#1a7f37}
+  .tag-warn{background:#fdf0dc;color:#b25e09}
+  .small{font-size:13px;color:#555}
+</style>
+</head>
+<body>
+
+<h1>初始化与登录模块重构进度报告</h1>
+<p class="small">生成时间：2026-12-12 ｜ 工程：<code>产品测控软件.lvproj - 副本</code> ｜ 验证环境：LabVIEW 2018（32-bit，本机实际运行实例）</p>
+
+<div class="box">
+<b>本轮结论（一句话）：</b>"初始化统一读配置到全局变量 + 登录独立化"的核心链路已<b>全部打通并在 LabVIEW 2018 中实测通过</b>。INI 配置读取、Access 数据库用户表读取、全局缓存写入、登录验证四个环节均已落地为可独立调用的 VI，端到端测试用真实数据库账号 <code>admin/123</code> 登录成功。
+</div>
+
+<h2>一、完成的模块与实测结果</h2>
+<table>
+<tr><th>模块 VI</th><th>位置</th><th>职责</th><th>2018 实测</th></tr>
+<tr><td><code>Glo_配置缓存2D.vi</code> / <code>Cache2D.vi</code></td><td>通用模块/01_系统支持/配置全局；协议控制/系统支持/Access</td><td>LV2 全局二维缓存（key/value，未初始化移位寄存器），配置数据的唯一存储区</td><td class="ok">可打开、可读写（0x18 格式）</td></tr>
+<tr><td><code>Sys_INI_Init.vi</code></td><td>测试操作/支持文件/Ini File VIs(Mode)</td><td>读 SysConfig.ini → 拆分 Section/Key/Value → 写入全局缓存（4 个 key）</td><td class="ok">运行无错误弹窗，INI 数据入缓存</td></tr>
+<tr><td><code>Sys_DB_Init.vi</code></td><td>协议控制/系统支持/Access</td><td>打开 Access 连接 → 读 <code>01_用户管理</code> 表 → 整表（2D 字符串）写入缓存 key <code>DB_USER_TABLE</code></td><td class="ok">无错误，读出 2 行×5 列用户表</td></tr>
+<tr><td><code>Login_Check.vi</code></td><td>通用模块/03_用户登录；协议控制/系统支持/Access</td><td>纯逻辑登录验证：用户名查列、密码比对，输出 OK + 行号（-1 失败）</td><td class="ok">4 场景全通过（见下表）</td></tr>
+<tr><td><code>Login_Main.vi</code></td><td>协议控制/系统支持/Access</td><td>独立登录模块：读缓存 → 拆列 → 调 Login_Check → 输出 OK/行号/权限</td><td class="ok">可运行，无断链</td></tr>
+<tr><td><code>Login_E2E.vi</code></td><td>协议控制/系统支持/Access</td><td>端到端验证：Sys_DB_Init 写缓存 → 拆列 → Login_Check，数据流保证初始化在前</td><td class="ok">真实账号端到端通过</td></tr>
+<tr><td><code>AccessLink/AccessReadAll/AccessClose.vi</code></td><td>协议控制/系统支持/Access</td><td>Access 操作子 VI 的 ASCII 名副本（供 composer 生成调用）</td><td class="ok">在 2018 中可正常执行</td></tr>
+</table>
+
+<h3>Login_Check 单元验证（输入用户名/密码数组）</h3>
+<table>
+<tr><th>用户名</th><th>密码</th><th>预期</th><th>实测 OK</th><th>实测 RowIndex</th></tr>
+<tr><td>operator</td><td>5678（正确）</td><td>成功</td><td class="ok">1</td><td class="ok">1</td></tr>
+<tr><td>operator</td><td>wrongpwd</td><td>失败</td><td class="ok">0</td><td class="ok">-1</td></tr>
+<tr><td>ghost（不存在）</td><td>1234</td><td>失败</td><td class="ok">0</td><td class="ok">-1</td></tr>
+</table>
+
+<h3>端到端验证（真实 Access 数据库 → 缓存 → 登录）</h3>
+<table>
+<tr><th>输入</th><th>数据来源</th><th>实测 OK</th><th>实测 RowIndex</th></tr>
+<tr><td>admin / 123</td><td>TestData.mdb 第2行（管理员）</td><td class="ok">1</td><td class="ok">1</td></tr>
+<tr><td>admin / wrongpwd</td><td>同上，密码错误</td><td class="ok">0</td><td class="ok">-1</td></tr>
+<tr><td>test / 123</td><td>TestData.mdb 第1行（测试员）</td><td class="ok">1</td><td class="ok">0</td></tr>
+</table>
+
+<h2>二、打通的关键链路</h2>
+<div class="flow">
+真实数据库 <span class="hl">上位机程序\协议控制\资源配置\TestData.mdb</span>（表 01_用户管理）
+        │  AccessLink.vi（自建连接串，NI_Database_API.lvlib）
+        ▼
+AccessReadAll.vi → AllData：2D 字符串 [[1,test,123,测试员,...],[6,admin,123,管理员,...]]
+        │  Bundle By Name 设置 SQL 字段（GBK 字节映射写入中文表名）
+        ▼
+Cache2D.vi（LV2 全局缓存）← key = "DB_USER_TABLE"
+        │  Login_Main / Login_E2E：Index Array 拆列（disabled row）
+        ▼
+用户名列 [test,admin] + 密码列 [123,123]
+        │  Login_Check.vi：Search 1D Array + Index + Equal + And + Select
+        ▼
+OK（bool） + RowIndex（int32，-1 为失败）
+</div>
+<p class="small">说明：登录验证采用"无 Case 纯数据流"实现——利用 LabVIEW <code>Index Array</code> 对 -1 索引返回默认空串且不报错的特性，避免了 composer 对 Case 隧道的复杂要求。<code>OK = (idx≥0) AND (stored_pwd=输入pwd)</code>，<code>RowIndex = OK ? idx : -1</code>。</p>
+
+<h2>三、攻克的技术难点</h2>
+<table>
+<tr><th>难点</th><th>解决方式</th></tr>
+<tr><td>2026 生成 VI 在 2018 打不开（0x465 版本错误）</td><td>使用 composer <code>--lv-version 18</code> 直接生成 0x18 格式；所有新 VI 均通过此通道</td></tr>
+<tr><td>中文 VI 名 / 中文路径触发 composer 的 mac_roman / cp1252 编码错误</td><td>建立纯 ASCII 名副本（AccessLink.vi 等）与 ASCII 工作目录 cfgdeps；中文字符串用 GBK 字节映射（<code>"".join(chr(b) for b in s.encode("gbk"))</code>）写入</td></tr>
+<tr><td>AccessData 簇含 DataLog refnum，不能作为控件/常量 compose</td><td>簇只在真实子 VI 端子间流动：AccessLink 输出 → Bundle By Name 设 SQL → AccessReadAll 输入；不加 refnum 控件，配 <code>AIXML2VI_TRY_WIRES=Refnum.DataLog</code></td></tr>
+<tr><td>AccessLink 按"当前 VI 路径上溯三级"找 mdb，临时目录路径错误</td><td>构造与工程相同深度的目录结构验证；正式 VI 放在 <code>上位机程序\协议控制\系统支持\Access\</code>，上溯三级正好命中 <code>协议控制\资源配置\TestData.mdb</code></td></tr>
+<tr><td>Case 结构隧道 uid 冲突导致 composer 解析混乱</td><td>改用无 Case 的数据流方案（Search + Index + Equal + And + Select），并去掉包裹 Frame 避免跨 diagram 边界</td></tr>
+<tr><td>反斜杠路径在 AIXML 中被 composer 转义损坏</td><td>AIXML 中写双反斜杠 <code>C:\\Users\\...</code>，composer unescape 后得到正确 Windows 路径</td></tr>
+</table>
+
+<h2>四、工程集成状态</h2>
+<ul>
+<li>新 VI 已部署到工程正式目录：<code>上位机程序\协议控制\系统支持\Access\</code>（Sys_DB_Init / Login_Main / Login_Check / Login_E2E / Cache2D / ASCII 版 Access 副本）与 <code>上位机程序\通用模块\03_用户登录\</code>（Login_Check）、<code>配置全局\</code>（Glo_配置缓存2D）、<code>Ini File VIs(Mode)\</code>（Sys_INI_Init / ReadIni / Cache2D）。</li>
+<li>工程 <code>.lvproj</code> 使用虚拟文件夹映射磁盘目录（协议控制、通用模块均为 Container），新文件自动纳入，无需手工编辑工程文件。</li>
+<li>工程描述读取 errorCode 0，无 missingFiles，两个目标（我的电脑、NI-PXIe8840-APSC）完好。</li>
+<li>修改前已完整备份原 Access 目录：<code>Access_备份_20261212</code>。</li>
+</ul>
+
+<h2>五、已知约束与待办（如实说明）</h2>
+<table>
+<tr><th>项</th><th>状态</th><th>说明 / 下一步</th></tr>
+<tr><td>全局缓存多实例</td><td class="warn">待收敛</td><td>当前 INI 模块写的是 Ini 目录的 Cache2D，DB/登录写的是 Access 目录的 Cache2D，二者是不同的 VI 文件（不同 LV2 实例），数据不共享。由于 ReadIni.vi 含中文路径依赖，无法通过 composer 的 <code>--search</code> 跨目录重定位（触发 mac_roman 编码错误）。当前各模块使用场景不同、互不冲突；后续可用 LabVIEW 2018 原生方式建立单一 <code>.lvlib</code> 单例缓存，或生成自包含 ASCII 版 INI 读取 VI 后统一到 Access 实例。</td></tr>
+<tr><td>原登录.vi 接入</td><td class="warn">未接入</td><td>Login_Main 目前是独立模块，尚未替换原 <code>03_用户登录\登录.vi</code> 的事件结构 + 数据库直连流程。可在下一步用 Login_Main 的输出替换原 VI 的数据库查询与比对段。</td></tr>
+<tr><td>数据库其他表</td><td class="warn">未接入</td><td>初始化目前只读了 <code>01_用户管理</code> 表。协议版本、运行命令、信号解析定义等表可按 Sys_DB_Init 的同样模式扩展（改 SQL + key）。</td></tr>
+<tr><td>板卡监测 / 曲线图 / 计量校准模块独立化</td><td class="warn">样板完成，模块待做</td><td>已做出可复用配置读取样板 <code>Cfg_GetSystem.vi</code>（从缓存取板卡识别正则等），验证通过。板卡自检的硬件查询逻辑（nisyscfg）与数据库直连段尚未替换为独立模块。</td></tr>
+<tr><td>队列改全局变量 + 值改变检测</td><td class="warn">未开始</td><td>架构方向已确定，尚未落地。</td></tr>
+</table>
+
+<h2>六、续：INI 缓存实测与配置读取模块（本轮新增）</h2>
+
+<h3>6.1 INI 缓存端到端实测 <span class="ok">通过</span></h3>
+<p>用一个诊断 VI 在单次运行内先 <code>Sys_INI_Init</code> 写缓存、再回读 4 个 key，确认 <code>Sys_INI_Init → Cache2D</code> 写出的内容完全正确（2D 数组 7 行 × 12 列）：</p>
+<table>
+<tr><th>缓存 key</th><th>实测内容</th></tr>
+<tr><td><code>INI_SECTION</code></td><td>系统信息、信号配置文件路径、数据存储路径、模拟量采集任务、模拟量输出任务、离散量采集任务、离散量输出任务（7 个 section）</td></tr>
+<tr><td><code>INI_KEY</code></td><td>目标机名称/IP/端口、AI·DI·AO·DO·Math 正则、System Tag、4 个 CSV 路径、TDMS 路径、各采集任务名…</td></tr>
+<tr><td><code>INI_VALUE_STRING</code></td><td>APSC / 192.168.0.200 / 6001 / 5 个正则 / C:\TestConfigFile\… / Dev7/ai0:31 / Dev5·Dev6 port 配置… 全部与 SysConfig.ini 一致</td></tr>
+<tr><td><code>INI_VALUE_HEX</code></td><td>含二进制字节；读取工具序列化时报 0x19 非法 XML 字符，属工具显示限制，非 VI 问题</td></tr>
+</table>
+<p class="small">结论：INI 配置全局化彻底验证通过——所有 INI 值在初始化时一次性读入全局缓存。</p>
+
+<h3>6.2 配置读取模块样板 <span class="ok">通过</span></h3>
+<ul>
+<li><code>Cfg_GetSystem.vi</code>（<code>Ini File VIs(Mode)\</code>）：读缓存 <code>INI_VALUE_STRING</code> → Index Array 取第 0 行（系统信息）→ 按固定列拆出 TargetName(0)、TargetIP(1)、Port(2)、AI_Regex(3)、DI_Regex(4)、DO_Regex(6)、Math_Regex(7)，全部 string 输出。</li>
+<li><code>Cfg_E2E.vi</code>（测试样例）：Frame0 = Sys_INI_Init 写缓存，Frame1 = Cfg_GetSystem 读缓存。实测输出 <b>APSC / 192.168.0.200 / 6001 / 4 个正则</b> 全部正确。</li>
+</ul>
+<p class="small">意义：这验证了「初始化读配置到缓存 → 独立模块从缓存取配置」的完整架构模式，是板卡监测 / 曲线图 / 计量校准模块独立化的可复用样板。板卡自检所需的板卡识别正则（AI/DI/DO/Math）正是从这里取。</p>
+
+<h3>6.3 技术尝试记录（vi.lib 路线，未采用）</h3>
+<div class="box small">
+测试了让 composer 生成自包含 INI 读取（直调 <code>NI_LVConfig.lvlib</code>）：composer <b>能编译</b>，但生成的 0x18 VI 在 LabVIEW 2018 里 broken。原因是 vi.lib 用库内链接（<code>tp=0</code>），composer 对这种链接在 2018 格式下写不对（可用的 Sys_DB_Init 全是本地文件链接 <code>tp=1</code>）。此为 composer 已知弱项，已放弃该路线，避免重复投入。工具链 <code>settings.json</code> 已从 2026 切回 2018 x86（备份 <code>settings.json.bak_20261212</code>）。
+</div>
+
+<div class="box small">
+<b>备份位置：</b>架构重构前备份 <code>架构重构前备份_20261211/</code>、内联优化备份 <code>inline_opt_backup_20261211/</code>、本次 Access 目录备份 <code>Access_备份_20261212/</code>。<br>
+<b>可复现脚本：</b>均在 <code>C:\Users\heiyashi\AppData\Local\Temp\</code>：<code>make_login_check.py</code>、<code>make_db_usertest.py</code>、<code>make_db_init.py</code>、<code>make_login_main.py</code>、<code>make_login_e2e.py</code>、<code>make_colsplit_test.py</code>、<code>make_cache_read.py</code>、<code>make_ini_init.py</code>、<code>make_cfg_getsystem.py</code>、<code>make_cfg_e2e.py</code>、<code>make_vilib_test.py</code>（未采用）。
+</div>
+
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 > 本文件是**滚动看板**，只回答三个问题：方向在哪、走到哪了、现在能/不能做什么。
 > 每轮研究结束更新本文件与 `06-best-practices.md`，详细论证仍在 `20~24-*.md` 等单轮文档里。
-> 最近更新：Round 39（2026-12-10，429 段定义迁移 Access + LV18 直读解析 VI，见 [39-access-segment-db-and-lv18-direct-parser.md](39-access-segment-db-and-lv18-direct-parser.md)）。上一轮 Round 33（429 CSV 配置化 / 隧道共用 / VI 调用 VI，见 [33-csv-config-429-and-tunnel-sharing.md](33-csv-config-429-and-tunnel-sharing.md)）。
+> 最近更新：Round 40（2026-12-12，真实工程重构：全局配置初始化 + 登录独立化 + 交付收敛 + 转向 C# 对照，见 [40-global-config-init-and-login-refactor.md](40-global-config-init-and-login-refactor.md)）。上一轮 Round 39（429 段定义迁移 Access + LV18 直读解析 VI，见 [39-access-segment-db-and-lv18-direct-parser.md](39-access-segment-db-and-lv18-direct-parser.md)）。
 
 ---
 
@@ -289,3 +289,18 @@ python scripts/mcp_call.py --server "C:\path\LabVIEWMCP.exe" list --out tools.js
 3. **VI 常量在 zlib 压缩块里**：XML patch 运行时无效，二进制等长 patch 才生效；且只动 LVSR 常量块，碰 VICD 后面板就没了。
 
 这一轮用户连续 5 次推动（"还是 CSV"→"我要解析 VI"→"别管报错写出来"），每次都是把"我以为做成了"和"真做成了"之间的距离再压缩一点——正是上面方法论第 2 条的又一次现场演示。
+
+---
+
+## 11. Round 40（2026-12-12）：真实工程架构重构的可行性与死结
+
+新增 [40-global-config-init-and-login-refactor.md](40-global-config-init-and-login-refactor.md)：对一套 699 VI 的工业测控工程验证「初始化读全 + 全局缓存 + 模块独立 + 值改变检测替代队列」，并给出 C# 重写的对照实证。
+
+三条结构性死结（都是实测，不是推测）：
+1. **LV2 全局跨目录 = 多实例**：同名 `Cache2D.vi` 在不同目录是不同实例，INI 与 DB 模块数据不共享；跨目录重定位又受 composer 中文路径编码限制，单例统一走不通。
+2. **子 VI 裸名同目录绑定**：入口 VI 拷到隔离目录即断链；"交付两个 VI"只能是两个入口，支撑 VI 必须留工程原目录。
+3. **vi.lib 依赖（`tp=0` 链接）在 2018 打不开**：`AccessLink` 内调 `NI_Database_API.lvlib`，无法物理内联成单文件。
+
+对照结论：同样架构用 C# 重写（32 位 csc + ACE.OLEDB.12.0）无上述任一约束，初始化 11 表 + 4 CSV 全绿、登录 5/5、GUI 5/5。**R40-1..4 四条新铁律已写入单轮文档第 7 节**。
+
+产物：`research/artifacts/round40/`（报告 3 份 + 两个入口 VI + 中间 VI 13 个 + C# 源码）。

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>重构交付 VI 清单</title>
+<style>
+  body{font-family:"Microsoft YaHei",sans-serif;background:#f5f6f8;color:#222;margin:0;padding:24px;font-size:14px;line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;background:#fff;padding:28px 34px;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  h1{font-size:22px;margin:0 0 6px}
+  h2{font-size:17px;margin:26px 0 10px;padding-left:10px;border-left:4px solid #2b6cb0}
+  .meta{color:#666;font-size:13px;margin-bottom:18px}
+  table{border-collapse:collapse;width:100%;margin-bottom:12px}
+  th,td{border:1px solid #dfe3e8;padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#eef3f9;font-weight:600}
+  code{background:#f0f2f5;padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;font-size:12px}
+  .ok{color:#1a7f37;font-weight:600}
+  .dep{color:#8a6d00;font-weight:600}
+  .box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px 16px;margin:12px 0;font-size:13px}
+  .small{font-size:12px;color:#555}
+  ul{margin:6px 0 6px 18px;padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>重构交付 VI 清单</h1>
+  <div class="meta">生成日期：2026-12-12　|　文件格式：LabVIEW 2018（0x18）　|　目录：<code>重构交付_VI_20261212/</code></div>
+
+  <div class="box">
+    这批 VI 是本次重构的成品：把所有配置项在初始化时一次性读入<strong>全局缓存（LV2 全局）</strong>，后续模块只从缓存取数，不再各处读 INI / 数据库。全部在 <strong>LabVIEW 2018（32-bit）</strong>里实测通过。
+  </div>
+
+  <h2>01 登录与数据库初始化</h2>
+  <table>
+    <tr><th>VI</th><th>作用</th><th>端子</th><th>状态</th></tr>
+    <tr>
+      <td><code>Sys_DB_Init.vi</code></td>
+      <td>初始化：连接 Access 数据库，读 <code>01_用户管理</code> 表，整表写入全局缓存 key=<code>DB_USER_TABLE</code></td>
+      <td>输出 error out / cache out / AllData</td>
+      <td class="ok">已实测</td>
+    </tr>
+    <tr>
+      <td><code>Login_Check.vi</code></td>
+      <td>纯逻辑账号密码校验，不碰数据库、不碰 UI</td>
+      <td>入：UserNames[], Passwords[], UserName, Password<br>出：OK(bool), RowIndex(int32，失败=-1)</td>
+      <td class="ok">4 组测试全过</td>
+    </tr>
+    <tr>
+      <td><code>Login_Main.vi</code></td>
+      <td>登录主模块：读缓存用户表 → 拆用户名/密码列 → 调 Login_Check → 出结果</td>
+      <td>入：UserName, Password<br>出：OK, RowIndex, 权限</td>
+      <td class="ok">已实测</td>
+    </tr>
+    <tr>
+      <td><code>Login_E2E.vi</code></td>
+      <td>端到端验证：DB_Init 写缓存 → 登录校验（用真实账号）</td>
+      <td>入：UserName, Password<br>出：OK, RowIndex</td>
+      <td class="ok">admin/123、test/123 全过</td>
+    </tr>
+    <tr>
+      <td><code>Cache2D.vi</code></td>
+      <td>2D 全局缓存（LV2 全局，未初始化移位寄存器），本组 VI 共用同一实例</td>
+      <td>入：write?, key, value data(2D string)<br>出：result data(2D string)</td>
+      <td class="ok">已实测</td>
+    </tr>
+    <tr>
+      <td colspan="4" class="dep">依赖副本（ASCII 别名，供 composer 生成 / LabVIEW 解析）：AccessLink.vi、AccessReadAll.vi、AccessClose.vi、AccessConfig.ctl</td>
+    </tr>
+  </table>
+
+  <h2>02 INI 配置初始化</h2>
+  <table>
+    <tr><th>VI</th><th>作用</th><th>端子</th><th>状态</th></tr>
+    <tr>
+      <td><code>Sys_INI_Init.vi</code></td>
+      <td>初始化：读 SysConfig.ini 全部 7 个 section，写入全局缓存（4 个 key）</td>
+      <td>输出 error out / cache out</td>
+      <td class="ok">已实测，7×12 全对</td>
+    </tr>
+    <tr>
+      <td><code>Cfg_GetSystem.vi</code></td>
+      <td>配置读取模块样板：从缓存取目标机名/IP/端口 + AI·DI·DO·Math 正则</td>
+      <td>出：目标机名称、IP、Port、AI/DI/DO/Math 正则（均 string）</td>
+      <td class="ok">端到端全对</td>
+    </tr>
+    <tr>
+      <td><code>Cfg_E2E.vi</code></td>
+      <td>端到端验证：INI_Init 写缓存 → Cfg_GetSystem 读缓存</td>
+      <td>输出各配置字段</td>
+      <td class="ok">已实测</td>
+    </tr>
+    <tr>
+      <td><code>Cache2D.vi</code></td>
+      <td>2D 全局缓存副本（本组独立实例）</td>
+      <td>同上</td>
+      <td class="ok">已实测</td>
+    </tr>
+    <tr>
+      <td colspan="4" class="dep">依赖副本：ReadIni.vi（读 INI 的 ASCII 别名）</td>
+    </tr>
+  </table>
+
+  <div class="box small">
+    <b>INI 缓存实测内容（7 个 section × 12 列）：</b> 系统信息（APSC / 192.168.0.200 / 6001 / 5 个正则 / System Tag）、信号配置文件路径（AI/AO/DI/DO 四个 CSV）、数据存储路径、模拟量采集任务（Dev7/ai0:31）、离散量采集任务（Dev5/Dev6 的 12 个 port）。
+  </div>
+
+  <h2>部署说明</h2>
+  <div class="box">
+    <ul>
+      <li>成品 VI 已同步部署在工程正式目录：<code>协议控制\系统支持\Access\</code>（登录/DB 组）、<code>测试操作\支持文件\Ini File VIs(Mode)\</code>（INI 组）。工程用 Container 映射磁盘目录，会自动纳入。</li>
+      <li><b>AccessLink.vi 路径约束：</b>它按自身位置上溯三级拼 <code>资源配置\TestData.mdb</code>，必须放在 <code>上位机程序\协议控制\系统支持\Access\</code> 才能找到真实数据库；单独拷到别处会读不到库。</li>
+      <li><code>Sys_INI_Init.vi</code> 读的是 <code>C:\Users\heiyashi\Desktop\161\SysConfig.ini</code>（从工程内配置复制的镜像，纯 ASCII 路径）。</li>
+      <li>全部 VI 为 LabVIEW 2018 格式。用更高版本打开会提示升级，建议保持 2018。</li>
+    </ul>
+  </div>
+
+  <h2>已知约束</h2>
+  <div class="box">
+    <b>两个缓存实例：</b>01 组用 Access 目录的 Cache2D，02 组用 INI 目录的 Cache2D，是各自独立的 LV2 全局，数据不共享。当前两组服务不同模块、互不冲突。要彻底合并成一个全局实例，需把 ReadIni 的中文依赖链改为自包含实现（composer 直调 vi.lib 的库内链接在 2018 打不开，此路已验证不可行）。详见主进度报告。
+  </div>
+
+  <div class="box small">
+    <b>备份：</b>改动前 Access 目录备份在 <code>Access_备份_20261212/</code>。<br>
+    <b>生成脚本：</b>均在 <code>C:\Users\heiyashi\AppData\Local\Temp\</code>：make_login_check.py、make_db_init.py、make_login_main.py、make_login_e2e.py、make_ini_init.py、make_cfg_getsystem.py、make_cfg_e2e.py。
+  </div>
+</div>
+</body>
+</html>

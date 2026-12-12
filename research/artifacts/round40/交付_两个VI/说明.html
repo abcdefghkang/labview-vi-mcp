@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>两个入口 VI 说明</title>
+<style>
+  body{font-family:"Microsoft YaHei",sans-serif;background:#f5f6f8;color:#222;margin:0;padding:24px;font-size:14px;line-height:1.7}
+  .wrap{max-width:860px;margin:0 auto;background:#fff;padding:28px 34px;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  h1{font-size:21px;margin:0 0 4px}
+  h2{font-size:16px;margin:24px 0 8px;padding-left:10px;border-left:4px solid #2b6cb0}
+  .meta{color:#666;font-size:13px;margin-bottom:16px}
+  table{border-collapse:collapse;width:100%;margin:8px 0}
+  th,td{border:1px solid #dfe3e8;padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#eef3f9}
+  code{background:#f0f2f5;padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;font-size:12px}
+  .ok{color:#1a7f37;font-weight:600}
+  .box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:12px 16px;margin:12px 0;font-size:13px}
+  .warn{background:#fff8e6;border-color:#f0d98a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>两个入口 VI</h1>
+  <div class="meta">LabVIEW 2018 格式　|　实测通过　|　2026-12-12</div>
+
+  <div class="box">
+    重构后的登录功能收敛成<strong>两个 VI</strong>：<code>Init.vi</code> 负责初始化，<code>Login.vi</code> 负责登录。<br>
+    它们背后的全局变量缓存、数据库访问子 VI 是 LabVIEW 的实现机制（无法压缩成单文件），已经放在工程对应目录，你只需要调用这两个入口。
+  </div>
+
+  <h2>① Init.vi — 初始化</h2>
+  <table>
+    <tr><th>端子</th><th>类型</th><th>说明</th></tr>
+    <tr><td>error out</td><td>error cluster</td><td>初始化错误（读数据库失败时报错）</td></tr>
+    <tr><td>cache out</td><td>2D string</td><td>读到的用户表（调试用，<b>登录会自动从缓存取，不用接它</b>）</td></tr>
+  </table>
+  <div class="box">功能：连接 <code>TestData.mdb</code>，读 <code>01_用户管理</code> 表，整表写入全局缓存（key=<code>DB_USER_TABLE</code>）。</div>
+
+  <h2>② Login.vi — 登录</h2>
+  <table>
+    <tr><th>端子</th><th>类型</th><th>说明</th></tr>
+    <tr><td>UserName</td><td>string</td><td>输入用户名</td></tr>
+    <tr><td>Password</td><td>string</td><td>输入密码</td></tr>
+    <tr><td>error in</td><td>error cluster</td><td><b>接 Init.vi 的 error out</b>，保证先初始化</td></tr>
+    <tr><td>OK</td><td>bool</td><td>登录是否成功</td></tr>
+    <tr><td>RowIndex</td><td>int32</td><td>匹配行号，失败 = -1</td></tr>
+    <tr><td>Right</td><td>string</td><td>权限（管理员 / 测试员 / …），失败为空</td></tr>
+    <tr><td>error out</td><td>error cluster</td><td>错误输出</td></tr>
+  </table>
+
+  <h2>用法（关键）</h2>
+  <div class="box warn">
+    <b>把这两个 VI 放到工程目录：</b>
+    <code>上位机程序\协议控制\系统支持\Access\</code><br>
+    数据库路径是 <code>AccessLink.vi</code> 按自身位置上溯三级推导的，换目录会找不到 <code>TestData.mdb</code>。工程里现在已经在正确位置，直接用即可。
+  </div>
+  <div class="box">
+    <b>串联方式：</b>先调 <code>Init.vi</code>，把它的 <code>error out</code> 连到 <code>Login.vi</code> 的 <code>error in</code>，再用 <code>UserName</code>/<code>Password</code> 调用登录。错误线保证初始化先跑完。<br>
+    只需要初始化一次，之后可以反复调用 <code>Login.vi</code>。
+  </div>
+
+  <h2>实测结果</h2>
+  <table>
+    <tr><th>账号</th><th>OK</th><th>RowIndex</th><th>Right</th></tr>
+    <tr><td>admin / 123</td><td class="ok">true</td><td>1</td><td>管理员</td></tr>
+    <tr><td>test / 123</td><td class="ok">true</td><td>0</td><td>测试员</td></tr>
+    <tr><td>admin / 错误密码</td><td>false</td><td>-1</td><td>（空）</td></tr>
+  </table>
+  <div class="box">三组全部无错误。Init 读表、Login 从缓存校验、串联顺序、权限输出均已验证。</div>
+
+  <h2>背后的支撑文件（在工程的 Access 目录，不用管）</h2>
+  <div class="box">
+    <code>Cache2D.vi</code>（全局缓存）、<code>Login_Check.vi</code>（密码校验）、<code>AccessLink.vi</code> / <code>AccessReadAll.vi</code> / <code>AccessClose.vi</code>（数据库访问，依赖 NI_Database_API.lvlib）、<code>AccessConfig.ctl</code>（数据类型）。<br>
+    这些是 LabVIEW 的普通子 VI，入口 VI 会自动加载，你不用单独调用。
+  </div>
+
+  <div class="box" style="font-size:12px;color:#555">
+    <b>为什么不能真的只有两个物理文件：</b>全局变量在 LabVIEW 里就是一个独立 VI（LV2 全局），数据库访问的子 VI 内部调用 <code>NI_Database_API.lvlib</code> 库文件。这些都是 LabVIEW 的机制，压不进单个 VI。所以交付聚焦"你只需要面对两个入口"，支撑文件留在工程里。
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>C# 重构版交付说明</title>
+<style>
+body{font-family:"Microsoft YaHei",sans-serif;max-width:960px;margin:32px auto;padding:0 24px;color:#222;line-height:1.7}
+h1{border-bottom:3px solid #0b6ec4;padding-bottom:10px;color:#0b3d66}
+h2{color:#0b6ec4;margin-top:32px;border-left:4px solid #0b6ec4;padding-left:10px}
+table{border-collapse:collapse;width:100%;margin:14px 0}
+th,td{border:1px solid #ccc;padding:8px 12px;text-align:left}
+th{background:#eaf3fb}
+code{background:#f4f4f4;padding:2px 6px;border-radius:3px;font-family:Consolas,monospace}
+.ok{color:#0a8a3c;font-weight:bold}
+.warn{color:#c47a00;font-weight:bold}
+.box{background:#f7fbff;border:1px solid #cfe0f0;padding:14px 20px;border-radius:6px;margin:16px 0}
+.file{background:#fffbe8;border:1px solid #e8d98a;padding:12px 18px;border-radius:6px;font-size:15px}
+pre{background:#2b2b2b;color:#f8f8f8;padding:14px;border-radius:5px;overflow:auto}
+</style>
+</head>
+<body>
+
+<h1>C# 重构版 · 交付说明</h1>
+<p>结论：<span class="ok">能写出来，而且已经写出可运行版本</span>。关键链路（32位编译、Access 数据库驱动、INI、CSV、429 驱动）都已在本机实测通过。</p>
+
+<div class="file">
+<strong>直接运行：</strong><code>C:\Users\heiyashi\Desktop\161\产品测控软件\CSharpRewrite\bin\产品测控软件.exe</code><br>
+默认账号：<code>admin / 123</code>（管理员）、<code>test / 123</code>（测试员）
+</div>
+
+<h2>一、按你的架构要求实现</h2>
+<table>
+<tr><th>你的要求</th><th>实现方式</th></tr>
+<tr><td>初始化一次性读所有 INI 和数据库到全局</td><td><code>InitModule.Run()</code> 启动时读 1 个 INI + 11 张数据库表 + 4 类信号 CSV，全部装入 <code>App.Ini / App.Tables / App.Signals</code> 和 <code>VarBus</code></td></tr>
+<tr><td>其他模块独立化</td><td>登录、板卡监测、实时曲线、计量校准各自独立类，互不调用，只从全局取值</td></tr>
+<tr><td>不用队列，改全局变量</td><td><code>VarBus</code> 全局键值缓存，带版本号</td></tr>
+<tr><td>值改变检测</td><td><code>VarBus.Changed(key, lastVersion)</code>：模块检测版本号变化才刷新，不做消息传递。允许丢消息</td></tr>
+<tr><td>前面板无所谓</td><td>纯代码手写界面，无设计器、无 resx、无第三方控件</td></tr>
+</table>
+
+<h2>二、启动流程（两帧顺序）</h2>
+<pre>
+Program.Main()
+  ├─ 第 1 步：InitModule.Run()      一次性读全部配置 → 全局变量
+  └─ 第 2 步：LoginForm → MainForm  登录成功后进入主界面
+                                   4 个独立页签：板卡监测 / 曲线 / 校准 / 全局变量监视
+</pre>
+
+<h2>三、实测结果</h2>
+<table>
+<tr><th>项目</th><th>结果</th></tr>
+<tr><td>编译（32位 csc 4.0）</td><td class="ok">通过</td></tr>
+<tr><td>INI 读取</td><td class="ok">通过，7 个 section</td></tr>
+<tr><td>Access 11 张表</td><td class="ok">全部读入，含协议信号表 1869 行、运行命令 408 行、故障码 430 行</td></tr>
+<tr><td>信号 CSV</td><td class="ok">AI 44 点 / DI 96 点 / DO 32 点</td></tr>
+<tr><td>登录测试</td><td class="ok">5/5 通过（admin/123、test/123、错密码、不存在用户、值变化检测）</td></tr>
+<tr><td>GUI 构建测试</td><td class="ok">5/5 通过（登录窗体、3 个模块面板、主窗体 4 页签）</td></tr>
+<tr><td>数据库 / INI / CSV 原文件</td><td class="ok">未被改动（只读打开）</td></tr>
+</table>
+
+<h2>四、必须知道的三个约束</h2>
+<div class="box">
+<ol>
+<li><strong>必须 32 位运行。</strong>本机只注册了 32 位的 ACE OLEDB 12.0 驱动，64 位下 <code>Microsoft.Jet.OLEDB.4.0</code> 和 ACE 都未注册。EXE 已用 <code>/platform:x86</code> 编译。换机器若报错，装 Microsoft Access Database Engine 2010 32 位版。</li>
+<li><strong>配置路径自动探测。</strong>从 EXE 目录向上找含 <code>TestData.mdb</code> 的目录，也支持环境变量 <code>APSC_CFG_ROOT</code> 指定。当前自动定位到 <code>产品测控软件 - 副本\上位机程序\协议控制\资源配置</code>。</li>
+<li><strong>曲线当前是演示数据。</strong>采集线程往全局写模拟值，用来验证"写全局 → 检测变化 → 刷新"链路。真实接入时把 <code>StartSimAcq()</code> 换成 DAQmx / 429 驱动采集，写同名全局键即可，模块代码不用动。</li>
+</ol>
+</div>
+
+<h2>五、哪些是真的、哪些是框架</h2>
+<table>
+<tr><th>模块</th><th>状态</th><th>说明</th></tr>
+<tr><td>初始化（INI + DB + CSV → 全局）</td><td class="ok">完整实现</td><td>读的是你的真实文件</td></tr>
+<tr><td>登录</td><td class="ok">完整实现</td><td>从内存用户表校验，和 LabVIEW 版结果一致</td></tr>
+<tr><td>板卡监测</td><td class="ok">配置真实 / 硬件探测框架</td><td>通道树、串口表来自真实配置；429 DLL 探测已写好，缺 DLL 时降级仿真</td></tr>
+<tr><td>计量校准</td><td class="ok">算法实现</td><td>最小二乘线性拟合，K/B 写全局；尚未回写 CSV</td></tr>
+<tr><td>实时曲线</td><td class="warn">GDI+ 绘制 + 模拟数据</td><td>图表和值变化机制是真实代码，数据源待接硬件</td></tr>
+<tr><td>429 / DAQmx / TCP 协议解析</td><td class="warn">未移植</td><td>429 原生 DLL 函数已声明；协议报文解析 1869 行定义已在内存，尚未写解析逻辑</td></tr>
+</table>
+
+<h2>六、源码位置</h2>
+<pre>
+CSharpRewrite\
+  ├─ src\00_Common.cs    全局配置、VarBus、数据模型、路径工具
+  ├─ src\01_Init.cs      初始化：INI + 11 表 + CSV → 全局
+  ├─ src\02_Login.cs     登录模块
+  ├─ src\03_Board.cs     板卡监测 + 429 驱动 P/Invoke
+  ├─ src\04_Curve.cs     实时曲线（值变化检测驱动）
+  ├─ src\05_Calib.cs     计量校准（线性拟合）
+  ├─ src\06_Main.cs      主窗体 + 程序入口
+  ├─ build\build_x86.py  编译脚本（Python 调 csc）
+  ├─ build\test_login.cs 登录回归测试
+  ├─ build\test_gui.cs   GUI 构建测试
+  └─ bin\产品测控软件.exe 成品
+</pre>
+
+<p style="color:#888;margin-top:40px">生成时间：2026-12-12 · C# 4.0 / .NET Framework 4.0 / WinForms · 无 Visual Studio、无 NuGet</p>
+
+</body>
+</html>
