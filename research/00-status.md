@@ -2,7 +2,7 @@
 
 > 本文件是**滚动看板**，只回答三个问题：方向在哪、走到哪了、现在能/不能做什么。
 > 每轮研究结束更新本文件与 `06-best-practices.md`，详细论证仍在 `20~24-*.md` 等单轮文档里。
-> 最近更新：Round 43（2026-12-13，原生对象与端子索引：2018/2026 各 1117 项**逐项零差异**；端子名本地化（中文版 `属性`/`方法`）与结构不走端子两个坑，见 [43-native-object-and-terminal-index.md](43-native-object-and-terminal-index.md)）。上一轮 Round 42（2026-12-13，读写不再依赖 GUI：AIXML 写 / VI→AIXML 读回 / 纯 AIXML 四面往返实跑 PASS / `.lvproj` 文本增删，见 [42-aixml-write-and-scripting-edit-loop.md](42-aixml-write-and-scripting-edit-loop.md)）。
+> 最近更新：Round 44（2026-12-13，Scripting 能力矩阵 30 项 **29 PASS**：面板增删/位置/颜色/字号/可见性/禁用、7 类模块含常量赋值、连线含一对多扇出与删除，运行读值 20.0；两个坑：空结构未接必需端子会让 VI 断开、连接器窗格编辑期不可读，见 [44-scripting-capability-matrix.md](44-scripting-capability-matrix.md)）。上一轮 Round 43（原生对象与端子索引，2018/2026 各 1117 项逐项零差异，见 [43-native-object-and-terminal-index.md](43-native-object-and-terminal-index.md)）。
 
 ---
 

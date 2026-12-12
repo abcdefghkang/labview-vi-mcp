@@ -1,0 +1,31 @@
+﻿area,item,result,detail
+panel,添加数值控件,PASS,
+panel,改标签文本,PASS,
+panel,改位置/尺寸,PASS,Control.Position
+panel,改文字颜色,PASS,Text.TextColors[] = [200]
+panel,改字号,PASS,Text.Font Size = 18
+panel,改可见性,PASS,
+panel,改禁用状态,PASS,
+panel,添加第二个控件 K,PASS,
+panel,添加数值指示器,PASS,
+panel,添加装饰（Flat Box）,PASS,
+panel,删除控件,PASS,
+diagram,添加模块 Multiply,PASS,
+diagram,添加模块 Add,PASS,
+diagram,添加模块 While Loop #1,PASS,
+diagram,添加模块 Case Structure,PASS,
+diagram,添加模块 Property Node,PASS,
+diagram,添加模块 Invoke Node,PASS,
+diagram,添加模块 Numeric Constant,PASS,
+diagram,常量设值（DigitalNumericConstant.Value）,PASS,7.5
+wire,控件 → Multiply.x,PASS,
+wire,控件 → Multiply.y,PASS,
+wire,节点 → 节点（Multiply→Add.x）,PASS,
+wire,一对多扇出（同一源接两个端子）,PASS,
+wire,节点 → 指示器,PASS,
+wire,枚举连线对象,PASS,4 根（扇出属同一根线，故 4 而非 5）
+pane,读取连接器窗格（编辑中）,FAIL,1026：VI 打开编辑期间不可读，需保存/关闭后读
+diagram,自动整理框图,PASS,
+persist,保存 VI,PASS,6770 B
+persist,运行并读值（5×2 后扇出相加，期望 20）,PASS,{'Out1': 20.0}
+wire,删除一根连线,PASS,4 → 3
