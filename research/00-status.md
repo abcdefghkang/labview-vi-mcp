@@ -322,7 +322,7 @@ python scripts/mcp_call.py --server "C:\path\LabVIEWMCP.exe" list --out tools.js
 
 ## 13. Round 48（2026-12-13）：封装收敛的可行边界——640 个 VI + llb 里判死一整条产品分支
 
-新增 [48-encapsulation-convergence.md](48-encapsulation-convergence.md)：把零引用收敛到**不动点**（728 → 640，累计 −88 / −12.1%），上位机 666 文件体检 **0 断开 / 0 读不到**，下位机 66 健康 / 16 断开（= 缺 DAQmx 基线）。
+新增 [48-encapsulation-convergence.md](48-encapsulation-convergence.md)：把零引用收敛到**不动点**（VI 728 → 640，累计 −88 / −12.1%；typedef 108 → 86，−22），上位机 645 文件体检 **0 断开 / 0 读不到**，下位机 65 健康 / 16 断开（= 缺 DAQmx 基线）。
 
 四条新规则：
 1. **前缀陷阱**：`A.vi`、`A B.vi`、`A.ctl` 共存时，只搜 `A.vi` 会把 `Access Read.vi` / `读取电压电流.vi` / `设置电压电流.vi` 判成「在用」。必须搜裸名并打印**后续 8 字节**逐个判读，全部不是 `.vi` 才可判死。
@@ -331,6 +331,8 @@ python scripts/mcp_call.py --server "C:\path\LabVIEWMCP.exe" list --out tools.js
 4. **2018 上 llb 成员不可脚本化**：`GetVIReference('x.llb\m.vi')` 与 `'x.llb/m.vi'` 都报 `0x7`，`SaveInstrument` 想「另存进新 llb 重建」也卡在同一处 —— 删 llb 成员只能在 LLB Manager 人手做。
 5. **AIXML 摊平路线正式否决**：AIXML 产物是 2020+ 格式，2018 报 `0x465`；`Glo_配置缓存.vi` 就是上一轮用 LV2026 存过的事故现场（本轮确认零引用后归档）。
 
-判死结论：`系统支持.llb` 46 个成员里 **7 个死成员 = 整个 "(The)" 产品分支（328 KB）**，外部引用 0，名字在整个工程里只出现在该 llb 内部；其余 3 个变体（Acq/APSC/Dev）都在役。数据见 `data/llb_members.csv`，删除的 5 步操作与验收命令见正文 §3.2。
+判死结论：`系统支持.llb` 46 个成员里 **7 个死成员 = 整个 "(The)" 产品分支（328 KB）**，外部引用 0，名字在整个工程里只出现在该 llb 内部；其余 3 个变体（Acq/APSC/Dev）都在役。数据见 `data/llb_members.csv`，删除的 5 步操作与验收命令见正文 §4.2。
 
-产物：`scripts/llb_audit.py`、`data/llb_members.csv`、`data/unreferenced.csv`（0 行 = 不动点）、归档 `batch6_lv2026污染` / `batch7_级联` / `batch8_同名副本`。
+另外补掉一个 R47 的盲区：`find_unreferenced.py` 只收 `.vi`，`.ctl` 从来没人扫过。本轮补扫 108 个 typedef，判死并归档 **22 个零引用 typedef（127 KB）**（`UsrDefCtr_*` 7 个、`CTL(Program)` 6 个、`协议操作\CTL` 4 个等），归档后两侧体检均无回归。
+
+产物：`scripts/llb_audit.py`、`data/llb_members.csv`、`data/unreferenced.csv`（0 行 = 不动点）、归档 `batch6_lv2026污染` / `batch7_级联` / `batch8_同名副本` / `batch9_零引用typedef`。
