@@ -49,16 +49,19 @@ def main():
             protected.add(stem)
         if os.path.basename(low) in ENTRY_NAMES:
             protected.add(stem)
-        parts = rel.split('\\')
-        for i in range(1, len(parts)):
-            d = os.path.join(a.proj, *parts[:i])
-            try:
-                if any(e.lower().endswith('.xctl') for e in os.listdir(d)):
-                    protected.add(stem)
-                    break
-            except OSError:
-                break
-        if any(seg.lower().endswith(('.xctl', '.lvclass', '.lvlib')) for seg in parts[:-1]):
+        # XControl 成员：只看**所在目录**，且只在主名与同目录 .xctl 主名有前缀关系时豁免。
+        # （Round 48 修正：旧写法沿祖先目录找 .xctl，会把「上位机程序\测试操作\支持文件\**」
+        #   这种父目录里恰好放着一个 .xctl 的整棵子树全部豁免，藏掉了 69 个真正零引用的 VI。
+        #   而且 .xctl 自己会写出成员名，成员本来就会被字节扫描命中，不需要额外豁免。）
+        d = os.path.dirname(os.path.join(a.proj, rel))
+        try:
+            xstems = [os.path.splitext(e)[0].lower() for e in os.listdir(d)
+                      if e.lower().endswith('.xctl')]
+        except OSError:
+            xstems = []
+        if any(stem.startswith(x) or x.startswith(stem) for x in xstems):
+            protected.add(stem)
+        if any(seg.lower().endswith(('.lvclass', '.lvlib')) for seg in rel.split('\\')[:-1]):
             protected.add(stem)
 
     stems = {stem for _, stem, _ in targets}

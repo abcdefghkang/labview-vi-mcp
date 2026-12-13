@@ -1,1 +1,115 @@
 ﻿相对路径,主名,大小KB,判定
+上位机程序\测试操作\支持文件\[试验流程][分系统](Program)\分系统.vi,分系统,78.8,无任何引用
+上位机程序\测试操作\支持文件\分系统实验(Program)\获取信号类型.vi,获取信号类型,68.7,无任何引用
+上位机程序\测试操作\支持文件\协议操作\Pd_WorkingMsgUpack.vi,pd_workingmsgupack,64.5,无任何引用
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate CSV File(AI).vi,generate csv file(ai),59.8,无任何引用
+上位机程序\测试操作\支持文件\协议操作\422解析.vi,422解析,58.5,无任何引用
+上位机程序\测试操作\支持文件\协议操作\显示到界面.vi,显示到界面,57.0,无任何引用
+上位机程序\测试操作\支持文件\All Signal\Main(FrontPanel).vi,main(frontpanel),53.2,无任何引用
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate CSV File(AO).vi,generate csv file(ao),42.8,无任何引用
+上位机程序\测试操作\支持文件\协议操作\树导航.vi,树导航,41.8,无任何引用
+上位机程序\测试操作\支持文件\协议操作\附加数据段标题更新.vi,附加数据段标题更新,39.3,无任何引用
+上位机程序\测试操作\支持文件\Main Parameter\Action MainParameter.vi,action mainparameter,37.5,无任何引用
+上位机程序\测试操作\支持文件\Log File\Action Log File ( 产品参数记录 ).vi,action log file ( 产品参数记录 ),33.5,无任何引用
+上位机程序\测试操作\支持文件\Log File\Action Log File ( 软件参数记录 ).vi,action log file ( 软件参数记录 ),32.8,无任何引用
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate CSV File(DO).vi,generate csv file(do),32.4,无任何引用
+上位机程序\测试操作\支持文件\General(Mode)\Get StrArr Repeat Element.vi,get strarr repeat element,30.7,无任何引用
+上位机程序\测试操作\支持文件\程控电源控制\电源输出 (子VI).vi,电源输出 (子vi),30.7,无任何引用
+下位机程序\测试操作\支持文件\General(Mode)\Get StrArr Repeat Element.vi,get strarr repeat element,30.7,无任何引用
+上位机程序\测试操作\支持文件\Log File\Action Log File ( 日志 ).vi,action log file ( 日志 ),30.5,无任何引用
+上位机程序\测试操作\支持文件\协议操作\改变标题.vi,改变标题,29.6,无任何引用
+下位机程序\测试操作\支持文件\Sys Msg VIs\02.Del Q Element.vi,02.del q element,29.4,无任何引用
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\02.Del Q Element.vi,02.del q element,29.3,无任何引用
+上位机程序\测试操作\支持文件\CSV文件生成器(APSC)\Generate CSV File(DI).vi,generate csv file(di),29.1,无任何引用
+上位机程序\测试操作\支持文件\协议操作\Pd_RIUSendMsgUpack.vi,pd_riusendmsgupack,28.2,无任何引用
+上位机程序\测试操作\支持文件\协议操作\打包应答报文.vi,打包应答报文,28.1,无任何引用
+上位机程序\测试操作\支持文件\协议操作\Pd_LV2Global_APSCWorkingCMDWorld.vi,pd_lv2global_apscworkingcmdworld,28.0,无任何引用
+上位机程序\测试操作\支持文件\协议操作\422Receive.vi,422receive,27.6,无任何引用
+上位机程序\测试操作\支持文件\General(Mode)\Obtain FP Ctrl Refnum.vi,obtain fp ctrl refnum,27.5,无任何引用
+下位机程序\测试操作\支持文件\General(Mode)\Obtain FP Ctrl Refnum.vi,obtain fp ctrl refnum,27.5,无任何引用
+上位机程序\测试操作\支持文件\Formula(Program)\Formula_PXI.vi,formula_pxi,27.3,无任何引用
+上位机程序\测试操作\支持文件\编辑主屏&&波形参数(Program)\初始化树.vi,初始化树,26.9,无任何引用
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\02.Q manager.vi,02.q manager,26.5,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\Lv2Global_YeYaFuZai.vi,lv2global_yeyafuzai,26.5,无任何引用
+上位机程序\测试操作\支持文件\General(Mode)\Get String Height & Width.vi,get string height & width,26.2,无任何引用
+下位机程序\测试操作\支持文件\General(Mode)\Get String Height & Width.vi,get string height & width,26.2,无任何引用
+上位机程序\测试操作\支持文件\协议操作\字符串删除空格.vi,字符串删除空格,25.5,无任何引用
+上位机程序\测试操作\支持文件\Formula(Program)\Formula.vi,formula,25.0,无任何引用
+上位机程序\测试操作\支持文件\串口操作\串口操作LV2.vi,串口操作lv2,24.5,无任何引用
+上位机程序\测试操作\支持文件\协议操作\打包闲时报文.vi,打包闲时报文,24.2,无任何引用
+上位机程序\测试操作\支持文件\General(Mode)\Obtain CCluster Refnum.vi,obtain ccluster refnum,23.7,无任何引用
+下位机程序\测试操作\支持文件\General(Mode)\Obtain CCluster Refnum.vi,obtain ccluster refnum,23.7,无任何引用
+上位机程序\测试操作\支持文件\General(Mode)\Sine Generator.vi,sine generator,22.8,无任何引用
+下位机程序\测试操作\支持文件\General(Mode)\Sine Generator.vi,sine generator,22.8,无任何引用
+上位机程序\测试操作\支持文件\AI Debug(Program)\Tables_Action.vi,tables_action,22.6,无任何引用
+上位机程序\测试操作\支持文件\General(Mode)\Calculate Signal Index Array.vi,calculate signal index array,22.1,无任何引用
+上位机程序\测试操作\支持文件\分系统实验(Program)\GetValue.vi,getvalue,22.1,无任何引用
+下位机程序\测试操作\支持文件\General(Mode)\Calculate Signal Index Array.vi,calculate signal index array,22.1,无任何引用
+上位机程序\测试操作\支持文件\Tools Bar(Program)\Tools Bar Init.vi,tools bar init,21.6,无任何引用
+上位机程序\测试操作\支持文件\协议操作\发送数据解析.vi,发送数据解析,21.6,无任何引用
+上位机程序\测试操作\支持文件\串口\串口调试助手(单)\SystemSerials.vi,systemserials,21.5,无任何引用
+上位机程序\测试操作\支持文件\AI Debug(Program)\VI_Init_AIDebug.vi,vi_init_aidebug,20.8,无任何引用
+上位机程序\测试操作\支持文件\协议操作\延迟前面板更新.vi,延迟前面板更新,20.3,无任何引用
+上位机程序\测试操作\支持文件\General(Mode)\Obtain Resource File Path.vi,obtain resource file path,18.8,无任何引用
+下位机程序\测试操作\支持文件\General(Mode)\Obtain Resource File Path.vi,obtain resource file path,18.8,无任何引用
+上位机程序\测试操作\支持文件\Sys Msg VIs(Mode)\03.Empty Message.vi,03.empty message,18.7,无任何引用
+下位机程序\测试操作\支持文件\Sys Msg VIs\03.Empty Message.vi,03.empty message,18.7,无任何引用
+上位机程序\测试操作\支持文件\协议操作\校验和2.vi,校验和2,18.4,无任何引用
+上位机程序\测试操作\支持文件\General(Mode)\ShutDownByRemote.vi,shutdownbyremote,18.1,无任何引用
+上位机程序\测试操作\支持文件\协议操作\获取树项名.vi,获取树项名,18.0,无任何引用
+上位机程序\测试操作\支持文件\协议操作\校验和1.vi,校验和1,17.4,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化AO控件_应辅发电机.vi,初始化ao控件_应辅发电机,17.2,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化AO控件_应辅液压.vi,初始化ao控件_应辅液压,17.2,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化AO控件_环控引气.vi,初始化ao控件_环控引气,17.2,无任何引用
+上位机程序\测试操作\支持文件\All Signal\Cluster Elements Disabled.vi,cluster elements disabled,17.0,无任何引用
+上位机程序\测试操作\支持文件\协议操作\打包查询报文.vi,打包查询报文,16.3,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化AO控件_燃油供油.vi,初始化ao控件_燃油供油,16.0,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得AI_Value引用_应辅液压.vi,初始化获得ai_value引用_应辅液压,16.0,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得AI_Value引用_环控引气.vi,初始化获得ai_value引用_环控引气,15.9,无任何引用
+上位机程序\测试操作\支持文件\串口\串口解析\ReceiveBuffer.vi,receivebuffer,15.8,无任何引用
+上位机程序\测试操作\支持文件\协议操作\打包握手报文.vi,打包握手报文,15.8,无任何引用
+上位机程序\测试操作\支持文件\协议操作\Init_CTL_DI&DOtable.vi,init_ctl_di&dotable,15.7,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\DataBaseBuffer_APSC参数面板.vi,databasebuffer_apsc参数面板,15.6,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\DataBaseBuffer_应辅发电机.vi,databasebuffer_应辅发电机,15.6,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\DataBaseBuffer_应辅液压泵.vi,databasebuffer_应辅液压泵,15.6,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\DataBaseBuffer_燃油供给设备.vi,databasebuffer_燃油供给设备,15.6,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\DataBaseBuffer_环控引气电负载.vi,databasebuffer_环控引气电负载,15.6,无任何引用
+上位机程序\测试操作\支持文件\协议操作\设备类型.vi,设备类型,15.5,无任何引用
+上位机程序\测试操作\支持文件\协议操作\报文int16处理.vi,报文int16处理,15.4,无任何引用
+上位机程序\测试操作\支持文件\分系统实验(Program)\求信号%.vi,求信号%,14.9,无任何引用
+上位机程序\测试操作\支持文件\分系统实验(Program)\波形最大值与最小值.vi,波形最大值与最小值,14.1,无任何引用
+上位机程序\测试操作\支持文件\协议操作\界面渐变显示.vi,界面渐变显示,14.1,无任何引用
+上位机程序\测试操作\支持文件\Action(Mode)\Action(Mode).vi,action(mode),13.8,无任何引用
+上位机程序\测试操作\支持文件\All Signal\Cluster Elements Init.vi,cluster elements init,13.8,无任何引用
+上位机程序\测试操作\支持文件\协议操作\界面渐变透明.vi,界面渐变透明,13.5,无任何引用
+上位机程序\测试操作\支持文件\串口\串口解析\Generate Parity.vi,generate parity,13.4,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得AI_Value引用_应辅发电机.vi,初始化获得ai_value引用_应辅发电机,13.0,无任何引用
+上位机程序\测试操作\支持文件\协议操作\数据库连接字符串.vi,数据库连接字符串,12.9,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化DO控件_应辅发电机.vi,初始化do控件_应辅发电机,12.7,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化DO控件_应辅液压.vi,初始化do控件_应辅液压,12.7,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化DO控件_环控引气.vi,初始化do控件_环控引气,12.7,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得AI_Value引用_燃油供油.vi,初始化获得ai_value引用_燃油供油,12.7,无任何引用
+上位机程序\测试操作\支持文件\协议操作\Init_CTL_串口号.vi,init_ctl_串口号,12.5,无任何引用
+上位机程序\测试操作\支持文件\协议操作\创建TDMS.vi,创建tdms,12.5,无任何引用
+上位机程序\测试操作\支持文件\[试验流程][分系统](Program)\[Demo][Receive].vi,[demo][receive],12.2,无任何引用
+上位机程序\测试操作\支持文件\协议操作\维护数据包解析.vi,维护数据包解析,12.1,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化DO控件_燃油供油.vi,初始化do控件_燃油供油,12.1,无任何引用
+上位机程序\测试操作\支持文件\General(Mode)\Obain Monitor Info.vi,obain monitor info,12.0,无任何引用
+下位机程序\测试操作\支持文件\General(Mode)\Obain Monitor Info.vi,obain monitor info,12.0,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\设备状态[环控引气负载].vi,设备状态[环控引气负载],11.6,无任何引用
+上位机程序\测试操作\支持文件\协议操作\丢失帧计数_4B.vi,丢失帧计数_4b,11.3,无任何引用
+上位机程序\测试操作\支持文件\协议操作\丢失帧计数_4C.vi,丢失帧计数_4c,11.3,无任何引用
+上位机程序\测试操作\支持文件\协议操作\刷新表格数据.vi,刷新表格数据,11.3,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得DO_Value引用_环控引气.vi,初始化获得do_value引用_环控引气,10.7,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得DO_Value引用_应辅发电机.vi,初始化获得do_value引用_应辅发电机,10.6,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得DO_Value引用_应辅液压.vi,初始化获得do_value引用_应辅液压,10.6,无任何引用
+上位机程序\测试操作\支持文件\子面板(Program)\支持文件\初始化获得DO_Value引用_燃油供油.vi,初始化获得do_value引用_燃油供油,10.6,无任何引用
+上位机程序\测试操作\支持文件\协议操作\获取时分秒.vi,获取时分秒,9.8,无任何引用
+上位机程序\测试操作\支持文件\协议操作\获取年月日.vi,获取年月日,9.7,无任何引用
+上位机程序\测试操作\支持文件\协议操作\命令解析.vi,命令解析,9.5,无任何引用
+上位机程序\测试操作\支持文件\协议操作\表格颜色.vi,表格颜色,9.5,无任何引用
+上位机程序\测试操作\支持文件\串口\串口解析\COM Msg Parity Check.vi,com msg parity check,8.5,无任何引用
+上位机程序\测试操作\支持文件\协议操作\计数器_4B.vi,计数器_4b,7.2,无任何引用
+上位机程序\测试操作\支持文件\Action(Mode)\Action(Demo).vi,action(demo),7.0,无任何引用
+上位机程序\测试操作\支持文件\协议操作\TDMS浏览器.vi,tdms浏览器,5.8,无任何引用
+上位机程序\测试操作\支持文件\Ini File VIs(Mode)\Cfg_E2E.vi,cfg_e2e,5.3,无任何引用

@@ -335,4 +335,12 @@ python scripts/mcp_call.py --server "C:\path\LabVIEWMCP.exe" list --out tools.js
 
 另外补掉一个 R47 的盲区：`find_unreferenced.py` 只收 `.vi`，`.ctl` 从来没人扫过。本轮补扫 108 个 typedef，判死并归档 **22 个零引用 typedef（127 KB）**（`UsrDefCtr_*` 7 个、`CTL(Program)` 6 个、`协议操作\CTL` 4 个等），归档后两侧体检均无回归。
 
+**还有一个必须记下的工具缺陷**：R47 的容器豁免是「沿祖先目录找 `.xctl`」，而 `测试操作\支持文件\` 这一层正好放着一个 `.xctl`，
+于是整棵子树 200+ 个 VI 全被豁免，「零引用收敛到 0」其实是规则挡出来的。改成「只看 VI 自己所在目录」后重跑，
+暴露出 **114 个候选 / 2.45 MB**（`协议操作` 37 个、`子面板(Program)\支持文件` 23 个、`General(Mode)` 17 个…）。
+这批**本轮故意不删**：`产品参数曲线.vi` 字节里有一条指向 `Action Log File.vi` 的链接，而这个文件名在工程里不存在
+（只有 4 个 `Action Log File ( xxx ).vi` 变体），该 VI 的 `Exec.State` 体检却是 1（健康）——
+说明本工程存在「链接名对不上、LabVIEW 仍能模糊重链」的语义，字节零引用 ≢ 运行时不用。
+收尾办法：真机按型号/模式全跑一遍，用 `Application.Open VIs` 记录实际载入集合，与 114 个做差集（见正文 §11）。
+
 产物：`scripts/llb_audit.py`、`data/llb_members.csv`、`data/unreferenced.csv`（0 行 = 不动点）、归档 `batch6_lv2026污染` / `batch7_级联` / `batch8_同名副本` / `batch9_零引用typedef`。
