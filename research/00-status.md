@@ -2,7 +2,7 @@
 
 > 本文件是**滚动看板**，只回答三个问题：方向在哪、走到哪了、现在能/不能做什么。
 > 每轮研究结束更新本文件与 `06-best-practices.md`，详细论证仍在 `20~24-*.md` 等单轮文档里。
-> 最近更新：Round 46（2026-12-13，**真实 VI 就地修改**：在 `系统校准(APSC).vi`（708 KB / 84 控件 / 94 结构）副本上加 Add 节点、连 3 根线、移动控件、改标签、新增控件，保存 589 KB 后重开验证 85 控件全部有效；同时钉死两条天花板——**控件高度不可写**、**事件驱动顶层 VI 不能清空重建**（1055/1026）；并证明启发式 manifest 坐标只有 16% 正确，必须用 Scripting 读真值，见 [46-real-vi-inplace-edit.md](46-real-vi-inplace-edit.md)）。上一轮 Round 45（真实工程面板重建：calib 面板位置 49/49 零误差、尺寸 0/49，见 [45-real-panel-rebuild.md](45-real-panel-rebuild.md)）。
+> 最近更新：Round 49（2026-12-13，**能不能整体迁到 2026 → 不能**：读 PE 头证明 4 个厂商 DLL 全是 32 位（2026 只有 64 位）、`ModuleMarkers` 证明 2026 没装 Real-Time 模块（下位机 PXIe-8840 的 rtexe 编不出来）、等距切片证明 2026 上还有 16.5% 的 VI 断开；2018 侧复测 645/0/0，故**不迁移**，见 [49-migrate-to-2026.md](49-migrate-to-2026.md)）。上一轮 Round 48（封装收敛到不动点：640 个 VI + llb 里判死 "(The)" 整条产品分支，见 [48-encapsulation-convergence.md](48-encapsulation-convergence.md)）。
 
 ---
 
@@ -344,3 +344,41 @@ python scripts/mcp_call.py --server "C:\path\LabVIEWMCP.exe" list --out tools.js
 收尾办法：真机按型号/模式全跑一遍，用 `Application.Open VIs` 记录实际载入集合，与 114 个做差集（见正文 §11）。
 
 产物：`scripts/llb_audit.py`、`data/llb_members.csv`、`data/unreferenced.csv`（0 行 = 不动点）、归档 `batch6_lv2026污染` / `batch7_级联` / `batch8_同名副本` / `batch9_零引用typedef`。
+
+---
+
+## 14. Round 49（2026-12-13）：能不能整体迁到 2026？——不能（三条硬阻断，实测）
+
+新增 [49-migrate-to-2026.md](49-migrate-to-2026.md)。指令是「如果 2018 不行就整体迁到 2026」，所以两个分支都量了：
+**2018 行**（上位机 645 文件复测 **645 健康 / 0 断开 / 0 读不到**），**2026 不行**。
+
+三条硬阻断，全部实测：
+
+1. **4 个厂商 DLL 全是 32 位**。直接读 PE `Machine` 字段：`AEC429A.dll`、`AEC429D6.dll`、
+   `RegisterCodeVerifyDLL.dll`、`PcSerialNo.dll` 全部 `0x14c (PE32)`；2026 只有 64 位。
+   ⇒ 429 模块 38 个 VI + 引用 `RegCodeCheck` 的 2 个 VI，**40 个 100% 断开**，且没有「改个路径」的修法。
+2. **2026 没装 Real-Time 模块**。判据 `resource\ModuleMarkers\`：2018 有 `modules-realtime.txt`，2026 只有 `modules-desktop.txt`。
+   而 `.lvproj` 里下位机是 **`RT PXI Chassis  NI-PXIe8840-APSC`** 目标 + `APSC_IOServerApp` 构建规范
+   ⇒ 2026 里这个 rtexe **一个字节都编不出来**。
+3. **2026 上仍有 16.5% 的 VI 说不清原因地断开**。等距切片 1/4（182 个，覆盖全树）：152 健康 / 30 断开，
+   其中 429 占 9、注册码 1、其余 20 分散在 XControl / 系统支持 / SubVI / 测试操作 / 下位机 DAQmx。
+   根因样本就是 R48 埋的伏笔：`产品参数曲线.vi` 有一条指向**不存在的** `Action Log File.vi` 的链接，
+   2018 靠模糊重链活着，2026 不猜了 → 断开。**2026 不是跑不起来，是把 2018 一直在替你掩盖的坏链全翻出来了。**
+
+另外 `Program Files (x86)\National Instruments\` 下最高只到 LabVIEW 2018 —— **NI 从 2022 起不再发行 32 位 LabVIEW**，
+「升个版本」在 32 位世界里没有下一站。
+
+五条新规则（最值钱的是前两条，各有 5 秒成本却能一次否掉整条路线）：
+
+1. **R49-1**：迁移前先读厂商 DLL 的 PE `Machine` + 看 `resource\ModuleMarkers\`。本工程 = `PE32 ×4` + 缺 `modules-realtime.txt`。
+2. **R49-2**：32 位 LabVIEW 到 2018 为止，`Program Files (x86)` 下的最高版本就是证据。
+3. **R49-3（2026 批量体检必须分片）**：单会话连续 `GetVIReference` 到 76~276 个之间会整体失效，失效后连之前健康的文件也打不开。
+   判据：**同一文件单独开会话能开 ⇒ 会话退化，不是文件坏了**。分片 75~150 个/进程。
+4. **R49-4**：`Exec.State` 偶发 `0x3E8「VI 的状态与该操作不兼容」`，要单列；`.ctl` 没有该属性，读不到时按「能打开=健康」处理。
+5. **R49-5**：2018 的模糊重链（链接名 ≠ 文件名）换任何版本都会当天爆成「新故障」，升级前必须先坐实这类链接。
+
+本轮**未迁移**，也**未写过任何文件到 2026 副本**（只做 `GetVIReference` + 读属性，没调用过 `SaveInstrument`），
+所以那份 953 文件的 2026 工作副本保持原样，2018 工程零污染。
+
+产物：`migrate_2026.py`（`scan` / `save` / `--shard i/n`）、`analyze_2026_breakage.py`（剥离级联后按 DLL/RT/XControl 分类的静态根因分析）、
+`mig2026_shard0.json`（152/30/0）、`mig2026_scan_full.json`（558/135/33，含会话退化假象，仅作对照）、`verify2018_host.json`（645/0/0）。
