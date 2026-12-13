@@ -317,3 +317,20 @@ python scripts/mcp_call.py --server "C:\path\LabVIEWMCP.exe" list --out tools.js
 3. **删后体检必须有删前基线**。RT 侧本机没有 DAQmx，天然 18 个断开；不做基线就会把「本来就断」记成「被我删坏」。基线不可得的目标侧，整侧退出。
 
 产物：`scripts/` 六个脚本（出候选 / 零引用扫描 / 引用体检后归档 / 还原 / 加载体检），`data/refactor_candidates.csv`、`data/unreferenced.csv`；归档在工程树外的 `_精简归档_20261213\`，每批带 `manifest.csv`（sha256）可一键回滚。
+
+---
+
+## 13. Round 48（2026-12-13）：封装收敛的可行边界——640 个 VI + llb 里判死一整条产品分支
+
+新增 [48-encapsulation-convergence.md](48-encapsulation-convergence.md)：把零引用收敛到**不动点**（728 → 640，累计 −88 / −12.1%），上位机 666 文件体检 **0 断开 / 0 读不到**，下位机 66 健康 / 16 断开（= 缺 DAQmx 基线）。
+
+四条新规则：
+1. **前缀陷阱**：`A.vi`、`A B.vi`、`A.ctl` 共存时，只搜 `A.vi` 会把 `Access Read.vi` / `读取电压电流.vi` / `设置电压电流.vi` 判成「在用」。必须搜裸名并打印**后续 8 字节**逐个判读，全部不是 `.vi` 才可判死。
+2. **`.lvproj` 不是引用证据**：本工程用 `NI.DISK=true` 磁盘文件夹自动展开（440 条目里只有 2 个本地 URL = 两个文件夹），所以归档 VI 不会留悬空条目，`.lvproj` 里出现某 VI 也不能当作有人在用。
+3. **llb 要拆开看**：成员同居一个二进制文件，文件级扫描无法定位「谁调谁」；导出成独立 `.vi` 后再建图，且必须同时覆盖 `.vi` 调用边与 `.ctl` typedef 边（只看 AIXML 的 `<Call target>` 会把 `Board Resource Cluster` 这类 typedef 误判成死成员）。
+4. **2018 上 llb 成员不可脚本化**：`GetVIReference('x.llb\m.vi')` 与 `'x.llb/m.vi'` 都报 `0x7`，`SaveInstrument` 想「另存进新 llb 重建」也卡在同一处 —— 删 llb 成员只能在 LLB Manager 人手做。
+5. **AIXML 摊平路线正式否决**：AIXML 产物是 2020+ 格式，2018 报 `0x465`；`Glo_配置缓存.vi` 就是上一轮用 LV2026 存过的事故现场（本轮确认零引用后归档）。
+
+判死结论：`系统支持.llb` 46 个成员里 **7 个死成员 = 整个 "(The)" 产品分支（328 KB）**，外部引用 0，名字在整个工程里只出现在该 llb 内部；其余 3 个变体（Acq/APSC/Dev）都在役。数据见 `data/llb_members.csv`，删除的 5 步操作与验收命令见正文 §3.2。
+
+产物：`scripts/llb_audit.py`、`data/llb_members.csv`、`data/unreferenced.csv`（0 行 = 不动点）、归档 `batch6_lv2026污染` / `batch7_级联` / `batch8_同名副本`。

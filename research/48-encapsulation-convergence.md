@@ -1,0 +1,226 @@
+# Round 48：「封装收敛」的可行边界——再退 19 个 VI，并把 `.llb` 里的整条产品分支判死
+
+> 对象：`产品测控软件 - 副本`（LabVIEW 2018 32-bit，上位机 + PXI RT 双目标）
+> 上一轮（R47）把死代码从 728 压到 659，并留下三个「下一轮靶子」。本轮做两件事：
+> ① 用更硬的口径把零引用收敛到**不动点**（再退 19 个）；② 把 `.llb` 内部封装一次性体检完，
+> 结论是**还剩 7 个死成员（整个 "(The)" 产品分支），但 2018 上没有任何脚本能删 llb 成员**。
+>
+> 结果：**640 个 `.vi`（本轮 −19，累计 −88 / −12.1%）**；上位机 666 个文件体检 **0 断开 / 0 读不到**；
+> 下位机 66 健康 / 16 断开（= 缺 DAQmx 的基线，无回归）。
+
+---
+
+## 1. 本轮结果
+
+| 项 | 数值 |
+|---|---|
+| VI 数 | 728 → 659（R47）→ **640**（本轮 −19） |
+| 工程文件数 / 体积 | 993 → **975** 个 / 74.05 MB（VI 占 19.11 MB） |
+| 上位机体检 | **666 健康 / 0 断开 / 0 读不到**（含 108 个 `.ctl`） |
+| 下位机体检 | 66 健康 / 16 断开（全部 DAQmx/RT 相关；R47 基线 18，删后 16） |
+| 零引用扫描 | **0 个**（第三轮到达不动点） |
+| 归档批次 | `batch6_lv2026污染`(1) / `batch7_级联`(16) / `batch8_同名副本`(2) |
+
+---
+
+## 2. 三个新口径（本轮最值钱的部分）
+
+### 2.1 「裸名 + 后续字节」二次确认
+
+R47 的口径是搜 `主名.vi`。本轮发现它在两种常见命名下会给出**假命中**，进而放过真死代码：
+
+| 现象 | 例子 | 只搜 `X.vi` 的结论 |
+|---|---|---|
+| 同前缀的更长名字 | `Access Read.vi` vs `Access Read ALL.vi` | 以为 `Access Read.vi` 在用 |
+| 同前缀的 typedef | `读取电压电流.vi` vs `Ctrl_程控电源GEN40-19_读取电压电流.ctl` | 以为 VI 在用 |
+| 同前缀的参数名 | `设置电压电流.vi`（残留仅为控件**标签文本**） | 同上 |
+
+所以定罪要多一步：搜**裸名**（不带扩展名），把每个出现位置后面 8 个字节打出来看，
+只有当**所有**出现位置的后续字节都不是 `.vi` 时，才能判死。实测输出形如
+
+```text
+access read | gbk | ...\03_ReadConfige.vi   | 后续=b' all.vi\x00'     ← 是 Access Read ALL.vi
+读取电压电流 | gbk | ...\VI_28V程控电源控制_1.vi | 后续=b'.ctl'          ← 是 typedef
+设置电压电流 | gbk | ...\VI_28V程控电源控制_1.vi | 后续=b'\xb2\xce\xca\xfd...' ← 是 GBK 标签文本
+```
+
+这一层把 16 个候选里 15 个一次定死。第 16 个是 `Login.vi`：裸名在 `.llb` 里有命中，
+跟到上下文一看是 `adodb._connection_login` 这个 **ADODB 属性名**，不是 VI 链接 → 同样定死。
+
+### 2.2 `.lvproj` 不是引用证据，也不会被归档弄成悬空
+
+`产品测控软件.lvproj` 里两个目录条目是
+
+```xml
+<Item Name="上位机程序" Type="Folder" URL="../上位机程序">
+    <Property Name="NI.DISK" Type="Bool">true</Property>
+</Item>
+```
+
+`NI.DISK=true` 表示**磁盘文件夹自动展开**，工程树里的 VI 不是逐条列出来的：440 个条目中只有 2 个本地 URL（就是这两个文件夹），
+其余全是 `&lt;vilib&gt;` 依赖项。推论有两条：
+1. 归档 VI **不会**在工程里留下悬空条目（无需改 `.lvproj`）；
+2. 反过来，`.lvproj` 里出现某 VI 也**不能**当作「有人在用」。
+
+### 2.3 `.llb` 成员体检（`scripts/llb_audit.py`）
+
+`.llb` 里所有成员住在同一个二进制文件里，**按文件**做字节扫描无法区分「A 成员调用 B 成员」。
+做法是把成员导出成独立 `.vi`（本轮用既有导出快照 `llb_vi/`），然后逐成员扫其它成员名——
+这一步同时覆盖子 VI 调用边**和** typedef（`.ctl`）依赖边，比只看 AIXML 的 `<Call target>` 完整。
+
+判定链：外部引用（工程内除该 llb 之外的全部文件，四种编码）+ 内部依赖图 → 从 24 个「有外部引用的成员」
+做 BFS，走不到的就是死成员。
+
+---
+
+## 3. `.llb` 死成员：整条 "(The)" 产品分支
+
+`上位机程序\系统支持.llb` 共 46 个成员、1.9 MB，其中 7 个成员在工程里**没有任何外部引用**，
+且彼此只被自己这一族调用（数据见 `data/llb_members.csv`）：
+
+| 死成员 | 大小 | 外部引用 | 内部调用者 |
+|---|---|---|---|
+| `Lv2g TestResource(The).vi` | 119.9 KB | 0 | `Action Data(The)` / `Fun Global(The)` |
+| `Action Data(The).vi` | 48.5 KB | 0 | 无（本族入口） |
+| `Action Database(THE).vi` | 39.6 KB | 0 | `Board Type Sifted(THE)` / `Lv2g TestResource(The)` |
+| `Fun Global(The).vi` | 34.1 KB | 0 | `Action Data(The)` |
+| `Lv2g Board Resource(THE).vi` | 33.9 KB | 0 | `Fun Global(The)` / `Obtain Signal Index(The)` |
+| `Board Type Sifted(THE).vi` | 29.3 KB | 0 | `Lv2g Board Resource(THE)` |
+| `Obtain Signal Index(The).vi` | 22.9 KB | 0 | `Lv2g TestResource(The)` |
+| **合计** | **328.3 KB** | | |
+
+裸名扫描的补充证据：这 7 个名字在**整个工程里只出现在 `系统支持.llb` 这一个文件内**，
+也就是说除了 llb 内部的互相链接，没有任何外部文件能按名打开它们（动态加载也做不到）。
+
+> 也就是说：4 型号变体（Acq / APSC / Dev / **The**）里，`The` 这一整套是**孤儿分支**。
+> 这是本轮唯一找到的「成体系的封装冗余」，其余 3 个变体都在役。
+
+### 3.1 为什么脚本删不掉它们（本轮实测，不是猜测）
+
+| 尝试 | 结果 |
+|---|---|
+| VI Scripting 删除 llb 成员 | **没有这个 API**（VI Server 无 llb 对象模型） |
+| `GetVIReference('系统支持.llb\Action Data States.vi')` | `0x7 文件未找到` |
+| `GetVIReference('系统支持.llb/Action Data States.vi')` | 同上 |
+| `SaveInstrument(成员, '新.llb\成员.vi')`（想「重建 llb」） | 同样卡在 GetVIReference，新 llb 未生成 |
+
+所以 **`2018 + Scripting` 组合下「重建 llb」这条路本轮被封**。R47 里说的「改 Call 节点 target 没有可靠写法」
+之外，现在多一条：**llb 成员本身连打开都做不到**。
+
+### 3.2 给人的操作（5 步，约 1 分钟）
+
+1. LabVIEW → `Tools ▸ LLB Manager`，打开 `上位机程序\系统支持.llb`；
+2. 多选上面 7 个成员（`Action Data(The)`、`Action Database(THE)`、`Board Type Sifted(THE)`、
+   `Fun Global(The)`、`Lv2g Board Resource(THE)`、`Lv2g TestResource(The)`、`Obtain Signal Index(The)`）；
+3. `Delete`（LLB Manager 是**立即写盘**，先做第 4 步备份）；
+4. 备份：把整个 `系统支持.llb` 复制到 `_精简归档_20261213\batch9_llb\`（含 sha256）；
+5. 验收：
+
+```powershell
+& $PY scripts\verify_project.py --proj $PROJ --subdir 上位机程序
+# 期望：健康 666 / 断开 0 / 读不到 0
+& $PY scripts\llb_audit.py --extracted <重新导出的成员目录>
+# 期望：成员 39，死成员 0
+```
+
+> 风险与回滚：如果将来要上「The」型号，把备份的 llb 还原回去即可（llb 是单一文件，回滚成本一次复制）。
+> 在还原之前，**任何引用 `(The)` 成员的旧版本程序都会断链**——但当前工程里一处引用都没有。
+
+---
+
+## 4. 阶段 2 其余靶子：为什么不自动改（量化）
+
+| 靶子 | 规模 | 为什么本轮不动 |
+|---|---|---|
+| 4 型号变体合并（Acq/APSC/Dev/The → 1 个 + 型号枚举） | 7 族 × 4 份 = 28 个成员 / 1.33 MB，外部引用文件 58 个 | 合并 = 改 connector pane + 改 58 处外部 Call target。**这是改功能语义**（型号从「编译期选 VI」变成「运行期传参」），违反「保留功能」；且改 Call target 无可靠脚本写法 |
+| 上下位机同名副本 | **49 对**，RT 侧 963 KB | 两个目标是独立编译单元（上位机 exe / RT rtexe），删掉 RT 那份会直接断 RT 构建 |
+| 编号流水线 `01_…15_` + `TMDS 01_…07_` | **23 个 / 2.09 MB** | 中间层靠 case 结构 + 名字装配衔接，摊平要重接 TDMS 通道与队列句柄，属于重写而非精简 |
+| XControl | 17 个 / 369 个成员 VI | 本轮实测：**17 个全部有外部引用，0 个可删**（R47 的「容器成员必须整体豁免」得到实测确认） |
+| 空目录 / 悬空工程条目 | 0 | R47 已清空目录；`.lvproj` 是 `NI.DISK` 自动展开，不会悬空 |
+
+**结论：能机械做的「删」已经到不动点；剩下每一项都必须改框图，而改框图在 2018 上没有安全路径（见 §5）。**
+
+---
+
+## 5. AIXML 路线在 2018 工程上不可用（关键否决证据）
+
+R47 建议的下一步是「用 AIXML 重新生成调用者框图，把被调 VI 的 body 摊平进去」。本轮把这条路彻底否掉：
+
+1. **AIXML 产物回不到 2018**（R42 实测）：composer 写的是 2020+ 格式，2018 打开报
+   `0x465 文件版本比当前 LabVIEW 版本新`。
+2. **本工程必须留在 2018**：上位机是 32-bit 2018 exe，下位机是 2018 RT 目标（`rtexe`），
+   升到 2026 会同时废掉两边的运行/编译环境。
+3. **现场事故已经发生过一次**：`上位机程序\通用模块\01_系统支持\配置全局\Glo_配置缓存.vi`
+   被更早的会话用 LV2026 存过，2018 至今打不开（`0x465`）。本轮确认它同时是**零引用**，
+   已归档到 `batch6_lv2026污染`——工程里那个「读不到 1 个」的体检项就此清零。
+
+所以「AIXML 摊平」只能在 2026 上做，而 2026 产物 2018 打不开 ⇒ **对 2018 工程不可用**。
+这条要写死，避免下一轮再走一遍。
+
+---
+
+## 6. 体积构成（诚实记录，本轮不动）
+
+74.05 MB 里 VI 只占 19.11 MB，`.ctl` 0.86 MB，`.llb` 4.12 MB。剩下的大头：
+
+| 类型 | 体积 | 判断 |
+|---|---|---|
+| `.mdb` × 2 | 12.27 MB | 运行时 Access 配置库，**在用** |
+| `.rar` × 1 | 10.98 MB | 工程内的压缩包，来源不明，**不动** |
+| `.exe` × 2 | 9.33 MB | 已编译交付物，**不动** |
+| `.doc` × 2 | 6.97 MB | 文档，**不动** |
+| `.rtexe` × 2 | 3.72 MB | RT 构建产物，**不动** |
+| `.ncb` / `.aps` / `.svn-base`×69 | 1.83 MB | VS/SVN 残留，删了不影响功能，但**不属于「精简代码」**，留给用户决定 |
+
+> 「精简」这件事在代码侧的天花板：VI 19.11 MB 已经退掉 88 个，剩下的删除项都要求改框图。
+
+---
+
+## 7. 新增铁律
+
+- **R48-1（前缀陷阱）**：`A.vi`、`A B.vi`、`A.ctl` 共存时，只搜 `A.vi` 会误判「A.vi 在用」。
+  必须做「裸名 + 后续 8 字节」判定，全部出现位置都不是 `.vi` 才可判死。
+- **R48-2（`.lvproj` 不是证据）**：`NI.DISK=true` 的磁盘文件夹条目既不能当引用证据，
+  也不会因为归档而悬空。别在 `.lvproj` 上做无用功。
+- **R48-3（llb 要拆开看）**：llb 内所有成员同居一个二进制文件，文件级扫描无法定位「谁调谁」；
+  必须先导出成独立 `.vi` 再建图，且要同时覆盖 `.vi` 调用与 `.ctl` typedef 依赖。
+- **R48-4（2018 禁用 AIXML 生成）**：AIXML 产物是 2020+ 格式，2018 报 `0x465`。
+  2018 工程上不许用 AIXML 生成/改写 VI；`Glo_配置缓存.vi` 就是现场事故。
+- **R48-5（llb 成员不可脚本化）**：2018 上 `GetVIReference` 打不开 llb 成员（`0x7`），
+  因此「把成员另存进新 llb 来重建」这条路也走不通。llb 删成员只能在 LLB Manager 里人手做。
+- **R48-6（同侧基线）**：RT 侧 16 个断开是「没装 DAQmx」的基线；把 16 当回归会白干一轮。
+
+---
+
+## 8. 复现
+
+```powershell
+$PY   = "C:\Program Files (x86)\vis-env-32bit\python.exe"
+$PROJ = "c:\Users\heiyashi\Desktop\161\产品测控软件\产品测控软件 - 副本"
+$ARC  = "c:\Users\heiyashi\Desktop\161\产品测控软件\_精简归档_20261213"
+
+# 1) 零引用 → 不动点（反复跑到 0 个为止）
+& $PY scripts\find_unreferenced.py --proj $PROJ
+
+# 2) 裸名 + 后续字节二次确认（对第 1 步的每个候选）
+& $PY scripts\llb_audit.py --llb 上位机程序\系统支持.llb --extracted <导出目录>
+#    （裸名确认本轮用的是临时脚本；口径见 §2.1，可按 8 字节上下文肉眼判读）
+
+# 3) 归档（--force 仅在已完成 §2.1 判定后使用）
+& $PY scripts\archive_dead.py --plan <plan.csv> --proj $PROJ --archive "$ARC\batchN" --cats A2_死代码候选 --force
+
+# 4) 双侧体检
+& $PY scripts\verify_project.py --proj $PROJ --subdir 上位机程序   # 期望 666/0/0
+& $PY scripts\verify_project.py --proj $PROJ --subdir 下位机程序   # 期望 66/16/0（DAQmx 基线）
+```
+
+回滚：`python scripts\restore.py --proj $PROJ --manifest $ARC\batch7_级联\manifest.csv`
+
+---
+
+## 9. 产物
+
+- `scripts/llb_audit.py`：llb 成员体检（外部引用 + 内部依赖 + 可达性）
+- `data/llb_members.csv`：46 个成员的外部引用数、内部调用者/依赖、判定
+- `data/unreferenced.csv`：**0 行**（零引用不动点，本身就是结论）
+- 归档：`batch6_lv2026污染`、`batch7_级联`、`batch8_同名副本`（各带 `manifest.csv` + sha256）

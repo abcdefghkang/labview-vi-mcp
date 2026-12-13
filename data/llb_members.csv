@@ -1,0 +1,47 @@
+﻿成员,外部引用数,内部调用者,内部依赖,判定
+Action DB States,19,Action Database(APSC);Action Database(Acq);Action Database(Dev);Action Database(THE);Board Type Sifted(APSC);Board Type Sifted(Acq);Board Type Sifted(Dev);Board Type Sifted(THE);Lv2g TestResource(APSC);Lv2g TestResource(Acq);Lv2g TestResource(Dev);Lv2g TestResource(The),,在役
+Action Data States,10,Action Data(APSC);Action Data(Acq);Action Data(Dev);Action Data(The),,在役
+Action Data(APSC),5,,Action Data States;Fun Global(APSC);Lv2g TestResource(APSC),在役
+Action Data(Acq),4,,Action Data States;Fun Global(Acq);Lv2g TestResource(Acq),在役
+Action Data(Dev),6,,Action Data States;Fun Global(Dev);Lv2g TestResource(Dev),在役
+Action Data(The),0,,Action Data States;Fun Global(The);Lv2g TestResource(The),死成员
+Action Database(APSC),15,Board Type Sifted(APSC);Lv2g TestResource(APSC),Action DB States;DB CMD;DB Close;DB Init,在役
+Action Database(Acq),0,Board Type Sifted(Acq);Lv2g TestResource(Acq),Action DB States;DB CMD;DB Close;DB Init,在役
+Action Database(Dev),4,Board Type Sifted(Dev);Lv2g TestResource(Dev),Action DB States;DB CMD;DB Close;DB Init,在役
+Action Database(THE),0,Board Type Sifted(THE);Lv2g TestResource(The),Action DB States;DB CMD;DB Close;DB Init,死成员
+Board Resource Cluster,0,Lv2g Board Resource(APSC);Lv2g Board Resource(Acq);Lv2g Board Resource(Dev);Lv2g Board Resource(THE),,在役
+Board Type Sifted(APSC),0,Lv2g Board Resource(APSC),Action DB States;Action Database(APSC),在役
+Board Type Sifted(Acq),0,Lv2g Board Resource(Acq),Action DB States;Action Database(Acq),在役
+Board Type Sifted(Dev),0,Lv2g Board Resource(Dev),Action DB States;Action Database(Dev),在役
+Board Type Sifted(THE),0,Lv2g Board Resource(THE),Action DB States;Action Database(THE),死成员
+Calculate Gk & Gb,1,Lv2g TestResource(APSC);Lv2g TestResource(Acq);Lv2g TestResource(Dev);Lv2g TestResource(The),Signal Type,在役
+Calulate Kk & Bb,1,Lv2g TestResource(APSC);Lv2g TestResource(Acq);Lv2g TestResource(Dev);Lv2g TestResource(The),,在役
+DB CMD,1,Action Database(APSC);Action Database(Acq);Action Database(Dev);Action Database(THE),,在役
+DB Close,0,Action Database(APSC);Action Database(Acq);Action Database(Dev);Action Database(THE),,在役
+DB Connection String,0,DB Init,,在役
+DB Init,0,Action Database(APSC);Action Database(Acq);Action Database(Dev);Action Database(THE),DB Connection String,在役
+Fun Global(APSC),2,Action Data(APSC),Lv2g Board Resource(APSC);Lv2g TestResource(APSC),在役
+Fun Global(Acq),0,Action Data(Acq),Lv2g Board Resource(Acq);Lv2g TestResource(Acq),在役
+Fun Global(Dev),1,Action Data(Dev),Lv2g Board Resource(Dev);Lv2g TestResource(Dev),在役
+Fun Global(The),0,Action Data(The),Lv2g Board Resource(THE);Lv2g TestResource(The),死成员
+Global,27,Global Init,,在役
+Global Init,1,,Global,在役
+Lv2g Board Resource(APSC),5,Fun Global(APSC);Obtain Signal Index(APSC),Board Resource Cluster;Board Type Sifted(APSC),在役
+Lv2g Board Resource(Acq),0,Fun Global(Acq);Obtain Signal Index(Acq),Board Resource Cluster;Board Type Sifted(Acq),在役
+Lv2g Board Resource(Dev),0,Fun Global(Dev);Obtain Signal Index(Dev),Board Resource Cluster;Board Type Sifted(Dev),在役
+Lv2g Board Resource(THE),0,Fun Global(The);Obtain Signal Index(The),Board Resource Cluster;Board Type Sifted(THE),死成员
+Lv2g TestResource(APSC),8,Action Data(APSC);Fun Global(APSC),Action DB States;Action Database(APSC);Calculate Gk & Gb;Calulate Kk & Bb;Obtain Signal Index(APSC);Obtain Signal Type Array;Signal Type;Test Resource Cluster;Test Resource Sifted Cluster;Test Resource Type Sifts,在役
+Lv2g TestResource(Acq),4,Action Data(Acq);Fun Global(Acq),Action DB States;Action Database(Acq);Calculate Gk & Gb;Calulate Kk & Bb;Obtain Signal Index(Acq);Obtain Signal Type Array;Signal Type;Test Resource Cluster;Test Resource Sifted Cluster;Test Resource Type Sifts,在役
+Lv2g TestResource(Dev),3,Action Data(Dev);Fun Global(Dev),Action DB States;Action Database(Dev);Calculate Gk & Gb;Calulate Kk & Bb;Obtain Signal Index(Dev);Obtain Signal Type Array;Signal Type;Test Resource Cluster;Test Resource Sifted Cluster;Test Resource Type Sifts,在役
+Lv2g TestResource(The),0,Action Data(The);Fun Global(The),Action DB States;Action Database(THE);Calculate Gk & Gb;Calulate Kk & Bb;Obtain Signal Index(The);Obtain Signal Type Array;Signal Type;Test Resource Cluster;Test Resource Sifted Cluster;Test Resource Type Sifts,死成员
+Obtain Signal Index(APSC),0,Lv2g TestResource(APSC),Lv2g Board Resource(APSC);Signal Type,在役
+Obtain Signal Index(Acq),0,Lv2g TestResource(Acq),Lv2g Board Resource(Acq);Signal Type,在役
+Obtain Signal Index(Dev),1,Lv2g TestResource(Dev),Lv2g Board Resource(Dev);Signal Type,在役
+Obtain Signal Index(The),0,Lv2g TestResource(The),Lv2g Board Resource(THE);Signal Type,死成员
+Obtain Signal Type,2,Obtain Signal Type Array,Signal Type,在役
+Obtain Signal Type Array,2,Lv2g TestResource(APSC);Lv2g TestResource(Acq);Lv2g TestResource(Dev);Lv2g TestResource(The),Obtain Signal Type;Signal Type,在役
+Signal Type,10,Calculate Gk & Gb;Lv2g TestResource(APSC);Lv2g TestResource(Acq);Lv2g TestResource(Dev);Lv2g TestResource(The);Obtain Signal Index(APSC);Obtain Signal Index(Acq);Obtain Signal Index(Dev);Obtain Signal Index(The);Obtain Signal Type;Obtain Signal Type Array;Test Resource Cluster;Test Resource Sifted Cluster;Test Resource SysType Sifts;Test Resource Type Sifts,,在役
+Test Resource Cluster,0,Lv2g TestResource(APSC);Lv2g TestResource(Acq);Lv2g TestResource(Dev);Lv2g TestResource(The);Test Resource Type Sifts,Signal Type,在役
+Test Resource Sifted Cluster,1,Lv2g TestResource(APSC);Lv2g TestResource(Acq);Lv2g TestResource(Dev);Lv2g TestResource(The);Test Resource SysType Sifts;Test Resource Type Sifts,Signal Type,在役
+Test Resource SysType Sifts,1,,Signal Type;Test Resource Sifted Cluster,在役
+Test Resource Type Sifts,0,Lv2g TestResource(APSC);Lv2g TestResource(Acq);Lv2g TestResource(Dev);Lv2g TestResource(The),Signal Type;Test Resource Cluster;Test Resource Sifted Cluster,在役
