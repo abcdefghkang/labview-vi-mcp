@@ -1262,9 +1262,60 @@ G0 预检：python tools/audit_aixml.py --summary <file>（2.5 s，0 次 RPC，�
 继承：   只读 inheritsFrom，别读 ancestors[0]       （Box/Flathead 的 ancestors[0] 是接口）
 测试：   套件跑两次 · Broken≠Failed · 只读 JUnit 报告（Caraya 的 source 会指错套件）
 纪律：   副本上干活 · git 先行 · 写操作每次确认 · 升级后 dump_schema · 手写 uid ≥4200
+工程：   "不支持的项"=目标/库类型无支持 → 查 AddOns 注册（Version/Path 为空 = 未装，装包记录再多也不算）
+环境：   多代 NI 并存时旧模块装不上是新组件挡的（安装器原话"与已安装的产品不兼容"），别再去凑驱动
+假阳性： Wire.Is Broken? / Exec.State 在缺驱动机器上不可作判据，只认结构计数 + 多重集 + 指纹
 ```
 
 ---
+
+---
+
+## 15. Round51 增补：工程层失败的定位顺序与五条错误经验
+
+> 触发场景：一个 2018 工程在 2018 里也打不开，项目树里 `NI-PXIe8840-APSC`（RT PXI Chassis / PharLap x86）
+> 打黄色感叹号，点开报「不支持的项 / 未安装必需的模块、驱动程序或插件或软件许可已过期」。
+> 单轮细节见 [`51-2018-rt-target-module-blocked.md`](51-2018-rt-target-module-blocked.md)。
+
+### 15.1 定位顺序（照这个顺序走，别跳）
+
+1. **先分层**：`我的电脑` / RT 目标 / 库，三层各自独立。本工程 `上位机程序` 在「我的电脑」下（一直正常），
+   `下位机程序` 在 RT 目标下（目标立不起来 ⇒ 整个子树消失）⇒ 用户说的"工程打不开"其实只挂了一个子树。
+2. **再确认是谁改的文件**：`git log -- <file>` + 与旧副本 `Compare-Object` / SHA256。两份 `lvproj` 零差异、
+   `.lvlib` 哈希一致 ⇒ 排除"重构改坏"。
+3. **查模块注册**：`HKLM\SOFTWARE\WOW6432Node\National Instruments\LabVIEW\<ver>\AddOns` 下对应项的
+   `Version` / `Path`。空 = LabVIEW 认为没装。
+4. **查模块安装器**：能不能装、为什么装不上，安装器会明说。
+5. **最后才谈在线**（IP / 网段 / RT 镜像）—— 这只影响部署，不会把可加载目标变成"不支持"。
+
+### 15.2 五条错误经验（都是本轮踩过的）
+
+- **E1｜"不支持项" ≠ 缺硬件驱动**。第一反应是凑 DAQmx / 429 / PXI 驱动，实际是模块注册为空；
+  硬件驱动缺失只会让节点解析不了，不会让**目标类型**不可加载。
+- **E2｜出现一次的可疑对象不算根因**。共享变量库第一次也在「不可执行」里，重开工程后正常 ——
+  只有**可复现**的现象才是根因，否则按噪声处理。
+- **E3｜COM `Application.OpenProject` 不能做工程级体检**。调用后 LabVIEW 进程直接消失
+  （`0x800706BE` RPC 失败），换成不含 RT 目标的副本同样崩。工程级状态只能读 `lvproj` + 注册表 + 目录。
+- **E4｜`Wire.Is Broken?` / `VI.Exec.State` 在缺驱动机器上是假阳性机器**。同一份工程在
+  "缺 DAQmx / 缺 RT" 的机器上能刷出十几条"断线"，换台机器全好 —— 批量重存的门禁必须是
+  **结构计数（对象/节点/控件/连线/端子）+ 节点与控件多重集 + 结构指纹**。
+- **E5｜子 VI 缺失状态下保存 = 把缺失写死**。缺引用时 `SaveInstrument` 会把"找不到的子 VI"固化进文件，
+  这类 VI 一律冻结不碰（本工程冻结 82 个驱动依赖 VI + 5 个全局变量 VI + 2 个被 1073 拒绝 CleanUp 的 VI）。
+
+补充一条工具经验：**git 协议被网络重置时改用 GitHub REST API**。`git clone/push` 报
+`OpenSSL SSL_read: Connection was reset, errno 10054`，而 `api.github.com` 正常 ——
+用 `git credential fill` 取 token，`POST /git/blobs → /git/trees → /git/commits → PATCH /git/refs/heads/main`
+即可完成提交，不需要 gh CLI。
+
+### 15.3 下轮研究方向（从这里接）
+
+| 方向 | 具体做法 | 判据 |
+|---|---|---|
+| **A. 离线环境体检器** | 读 `lvproj` 的 Item/Target 类型 + `CCSymbols`，对照 `AddOns` / `Targets\NI\*` / `vi.lib` 判定"能否加载"，产出可加载性报告 | 对同一工程的判定与 IDE 实际表现一致（本工程应判 RT 目标不可加载、上位机可加载） |
+| **B. 重存门禁组件化** | 把"计数 + 多重集 + 指纹"抽成可复用模块，供任何批量重存脚本调用 | 对 585 个已规范化 VI 回放：0 误判、0 误存 |
+| **C. lvproj 结构手术** | 把 RT 目标下的 Folder 迁到「我的电脑」／或整段移除目标，验证无 VI 丢失、无重复项 | 手术前后 VI 文件数、`lvproj` 引用数守恒；IDE 打开零标记 |
+| **D. 会话寿命曲线** | 单会话连续重存的失效点统计（本工程实测约 150 个 VI 掉线一次，两次掉线都靠 checkpoint 续跑） | 给出"每 N 个 VI 换会话"的经验值与重连上限 |
+| **E. 目标在线判定** | 区分"目标可加载"与"目标可达"（ping / MAX），把两者写进报告，避免把离线说成不支持 | 报错文案与实际成因一对一 |
 
 *本文所有【实测】数据采集于 2026-10-18（Round1–15）、2026-10-26（Round16：gRPC 恢复 + LV017/018/019）与
 2026-10-27（Round17：gRPC 掉线下的 pylabview-only 闭环 + LV020 循环方言），环境：LabVIEW 2026 (64-bit) +
