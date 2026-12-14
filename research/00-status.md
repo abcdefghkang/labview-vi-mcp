@@ -2,7 +2,9 @@
 
 > 本文件是**滚动看板**，只回答三个问题：方向在哪、走到哪了、现在能/不能做什么。
 > 每轮研究结束更新本文件与 `06-best-practices.md`，详细论证仍在 `20~24-*.md` 等单轮文档里。
-> 最近更新：Round 49（2026-12-13，**能不能整体迁到 2026 → 不能**：读 PE 头证明 4 个厂商 DLL 全是 32 位（2026 只有 64 位）、`ModuleMarkers` 证明 2026 没装 Real-Time 模块（下位机 PXIe-8840 的 rtexe 编不出来）、等距切片证明 2026 上还有 16.5% 的 VI 断开；2018 侧复测 645/0/0，故**不迁移**，见 [49-migrate-to-2026.md](49-migrate-to-2026.md)）。上一轮 Round 48（封装收敛到不动点：640 个 VI + llb 里判死 "(The)" 整条产品分支，见 [48-encapsulation-convergence.md](48-encapsulation-convergence.md)）。
+> 最近更新：Round 51（2026-12-15，**2018 侧的 RT 目标也立不起来**：`NI-PXIe8840-APSC`（RT PXI Chassis / PharLap x86）在 2018 里同样报「不支持的项」，根因是 2018 Real-Time 模块**安装被 NI 26.5 平台组件拒绝**（`AddOns\Real-Time` 的 Version/Path 皆为空），见 [51-2018-rt-target-module-blocked.md](51-2018-rt-target-module-blocked.md)）；同一轮把工程 585 个 VI 做了零拓扑变更的框图规范化（12 次提交）。
+>
+> 上一轮：Round 49（2026-12-13，**能不能整体迁到 2026 → 不能**：读 PE 头证明 4 个厂商 DLL 全是 32 位（2026 只有 64 位）、`ModuleMarkers` 证明 2026 没装 Real-Time 模块（下位机 PXIe-8840 的 rtexe 编不出来）、等距切片证明 2026 上还有 16.5% 的 VI 断开；2018 侧复测 645/0/0，故**不迁移**，见 [49-migrate-to-2026.md](49-migrate-to-2026.md)）。上一轮 Round 48（封装收敛到不动点：640 个 VI + llb 里判死 "(The)" 整条产品分支，见 [48-encapsulation-convergence.md](48-encapsulation-convergence.md)）。
 
 ---
 
